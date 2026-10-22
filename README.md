@@ -38,7 +38,7 @@ reachable by link but is not indexed by search engines.
 | Project | Tags | Tech |
 | --- | --- | --- |
 | LLM Travel-Agent Evaluation System *(Trip.com internship)* | AI/ML | Python, async pipelines, Playwright, LLM APIs |
-| Long-Horizon Benchmark for Video World Models *(NUS Odyssey)* | AI/ML, Computer Graphics | Unreal Engine 5, Python |
+| [ORBIA: Do Generated Videos Form a Consistent 3D World?](https://orbia-bench.github.io/) *(NUS Odyssey)* | AI/ML, Computer Graphics | Unreal Engine 5, Python |
 | Seekly — Intent-Aware Conversational Product Search | AI/ML, Software Engineering | Python, BM25, RRF, SQLite, Vercel |
 | NetEase Cloud Music Support Agent | AI/ML, Software Engineering | Java, Spring Boot, RAG, Redis, Docker |
 | Harmonia — Multimodal Hybrid Review Validation | AI/ML | Python, FastBERT, CLIP, FAISS, Qwen, vLLM |
@@ -81,7 +81,7 @@ Append an entry to `_data/projects.yml`:
 Two optional keys support entries that are not public repositories:
 
 - `no_gh: true` — hides the GitHub star/fork/watcher row (used for the Trip.com
-  and NUS Odyssey entries, which have no public repo)
+  and NUS Odyssey entries)
 - `meta:` — a small line under the title, for a role and date range
 
 The filter buttons in `index.html` are matched against `tags` as substrings, so

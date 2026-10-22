@@ -6,11 +6,17 @@
   img: /images/eval.svg
   tags: [AI/ML]
 
-- name: Long-Horizon Evaluation Benchmark for Video World Models
+- name: "ORBIA: Do Generated Videos Form a Consistent 3D World?"
   meta: Undergraduate Researcher | NUS Odyssey Research Programme | May 2026 - Present
   no_gh: true
-  desc: "A benchmark testing whether generated videos preserve evidence and maintain a consistent 3D world across camera departure, occlusion, viewpoint changes, and revisits. Controlled synthetic data is generated in Unreal Engine 5 (scripted camera trajectories, revisit paths, per-object segmentation) so that failures are attributable to the model rather than to uncontrolled scene variation. Manuscript in preparation for submission."
-  img: /images/worldmodel.svg
+  url: https://orbia-bench.github.io/
+  desc: |
+    A benchmark for evaluating 3D consistency in video world models across exploration and revisits, testing preservation of the input scene, persistence of generated content, and agreement across views.
+
+    I contributed to the initial research ideation and proposal, benchmark and metric design, and dataset construction, including data collection and curation and synthetic data generation in Unreal Engine 5.
+
+    [Project](https://orbia-bench.github.io/) · [Paper (arXiv)](https://arxiv.org/abs/2610.20693) · [Dataset](https://huggingface.co/datasets/Orbia/Orbia) · [Code](https://github.com/worldbench/orbia)
+  img: /images/orbia.svg
   tags: [AI/ML, Computer Graphics]
 
 - name: "Seekly: Intent-Aware Conversational Product Search"
