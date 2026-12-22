@@ -34,7 +34,7 @@ excluded from the build, so nothing there is ever served.
 
 - Project cards with a curated *Selected* view and filters: AI/ML, Graphics, Software Engineering, HCI & Design, Games, and All
 - Research page with publication cards, venue badges, author position, an expandable author list, and copyable BibTeX
-- Collapsible course and research-experience sections
+- Collapsible course groups; one shared entry format (title, date, organisation, details) for education, experience, activities and research experience
 - Section progress rail on the About and Research pages that tracks scroll position
 - Résumé download in Chinese and English
 - Click-to-copy email addresses with a confirmation toast
@@ -76,6 +76,11 @@ pages stay quiet and the highlights stay visible:
 - **Four greys for text:** `$ink-strong` titles, `$ink` body, `$ink-muted`
   dates and meta, `$ink-subtle` the smallest labels. All are at least 4.5:1
   on white.
+- **Three near-black heading levels** on the About and Research pages:
+  section titles (Roboto Slab 300, 32px), entry titles such as a school, a
+  role or a paper (Roboto Slab, 20px), and group titles such as a course
+  group or a skill area (Roboto Slab, 16px). Grey is only for supporting
+  detail: dates, organisations, counts, small labels.
 - **No text under 12px.** Section titles are Roboto Slab 300 at 32px; card
   titles Roboto Slab at 18px; body Raleway at 16px.
 - Raleway is set to lining figures (`font-variant-numeric: lining-nums`);
