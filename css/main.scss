@@ -41,6 +41,15 @@ pre.highlight code,
     float: none;
     display: inline-block;
   }
+
+  /* In the collapsed panel the four page buttons (About / Research /
+     Projects / Resume) need ~460px but the panel's 60px side padding leaves
+     410px, so Resume wrapped onto its own row. Let just the nav rows reach
+     into that padding; the buttons themselves keep their size. */
+  .panel-cover--collapsed .cover-navigation {
+    margin-left: -40px;
+    margin-right: -40px;
+  }
 }
 
 .pagination__page-number {
@@ -612,6 +621,309 @@ pre.highlight code,
 
 }
 
+/* Chips coloured by their own level, for cards that list one flat set of
+   chips instead of a row per level. Same colours as the per-level rows. */
+.skill-chip--proficient { border-color: #ecb5a9; background: #fdf3f1; color: #b73a28; }
+.skill-chip--working    { border-color: #d8d8d8; background: #f7f7f7; color: #555; }
+.skill-chip--basic      { border-color: #e4e4e4; background: #fcfcfc; color: #888; }
+.skill-chip--familiar   { border-color: #eee; background: #fff; color: #a0a0a0; font-style: italic; }
+
+.skill-card .skill-chips { margin-bottom: 12px; }
+
+/* ---- Venue badge (publications, project timeline) ---- */
+.venue-badge {
+  display: inline-block;
+  padding: 1px 9px;
+  border: 1px solid #e25440;
+  background: #e25440;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 1.7;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+
+.venue-badge--muted {
+  border-color: #d8d8d8;
+  background: #f7f7f7;
+  color: #888;
+}
+
+/* ---- Publications (Research page) ---- */
+.pub {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 22px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.pub:first-child { border-top: 1px solid #ececec; }
+
+.pub__media {
+  flex: 0 0 108px;
+  display: block;
+}
+
+.pub__media img {
+  display: block;
+  width: 108px;
+  height: 108px;
+  border-radius: 20%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.pub__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pub__venue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pub__venue .venue-badge { vertical-align: 0; }
+
+.pub__venue-note {
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #e25440;
+}
+
+.about-content .pub__title {
+  font-family: "Roboto Slab", serif;
+  font-size: 1.15em;
+  line-height: 1.4;
+  color: #333;
+  margin: 0 0 8px 0;
+}
+
+.pub__title a { color: inherit; }
+.pub__title a:hover { color: #e25440; }
+
+.about-section .pub__authors,
+.about-section .pub__note,
+.about-section .pub__summary,
+.about-section .pub__role {
+  text-align: left;
+  hyphens: manual;
+}
+
+.about-section .pub__authors {
+  font-size: 0.9em;
+  color: #666;
+  margin: 0 0 2px 0;
+}
+
+.pub__authors strong { color: #333; }
+
+.about-section .pub__note {
+  font-size: 0.74em;
+  color: #aaa;
+  margin: 0 0 10px 0;
+}
+
+.about-section .pub__summary,
+.about-section .pub__role {
+  font-size: 0.95em;
+  margin: 0 0 8px 0;
+}
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+/* Same pill as the project filter buttons. */
+.pub-link {
+  display: inline-block;
+  padding: 3px 11px;
+  border: 1px solid #e25440;
+  border-radius: 20px;
+  font-family: "Raleway", sans-serif;
+  font-size: 0.68em;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  line-height: 1.7;
+  color: #e25440;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.pub-link:hover,
+.pub-link[aria-expanded="true"] {
+  background: #e25440;
+  color: #fff;
+}
+
+.pub-link:focus-visible {
+  outline: 2px solid #e25440;
+  outline-offset: 2px;
+}
+
+.pub-bibtex {
+  position: relative;
+  margin-top: 12px;
+}
+
+.pub-bibtex__code {
+  margin: 0;
+  padding: 14px 16px;
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
+  font-size: 0.72em;
+  line-height: 1.6;
+  color: #555;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.pub-bibtex__copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 10px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background: #fff;
+  color: #999;
+  font-size: 0.68em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pub-bibtex__copy:hover {
+  color: #e25440;
+  border-color: #e25440;
+}
+
+@media (max-width: 768px) {
+  .pub { gap: 16px; }
+  .pub__media { flex-basis: 64px; }
+  .pub__media img { width: 64px; height: 64px; }
+}
+
+/* ---- News (About page) ---- */
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #ececec;
+}
+
+.news-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 4px;
+  border-bottom: 1px solid #ececec;
+  color: #555;
+  font-size: 0.95em;
+}
+
+.news-list__date {
+  flex: 0 0 74px;
+  font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
+  font-size: 0.85em;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .news-list li { flex-direction: column; gap: 0; }
+  .news-list__date { flex-basis: auto; }
+}
+
+/* ---- Experience summary (About page) ---- */
+.exp-brief {
+  margin-bottom: 22px;
+}
+
+.exp-brief .edu-entry__school { font-size: 1.15em; }
+
+.exp-brief .edu-entry__degree {
+  margin-bottom: 0;
+  text-align: left;
+  hyphens: manual;
+}
+
+.section-more {
+  font-size: 0.9em;
+}
+
+.section-more a { color: #e25440; }
+
+/* ---- Projects panel: featured timeline + compact list ---- */
+.project-section-heading {
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #b0b0b0;
+  margin: 0 0 24px 0;
+}
+
+.project-section-heading--more {
+  margin-top: 70px;
+}
+
+.project-list {
+  list-style: none;
+  margin: 0 0 40px 0;
+  padding: 0;
+  border-top: 1px solid #ececec;
+}
+
+/* Two fixed lines per row: name + tags, then the one-line summary. */
+.project-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name tags"
+    "desc desc";
+  gap: 2px 14px;
+  align-items: baseline;
+  padding: 12px 4px;
+  border-bottom: 1px solid #ececec;
+}
+
+.project-list__name {
+  grid-area: name;
+  font-family: "Roboto Slab", serif;
+  font-size: 0.95em;
+  color: #333;
+}
+
+.project-list__name:hover { color: #e25440; }
+
+.project-list__desc {
+  grid-area: desc;
+  font-size: 0.88em;
+  color: #777;
+}
+
+.project-list__item .project-tags {
+  grid-area: tags;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.timeline-heading .venue-badge { margin-left: 4px; }
+
 /* ========================================
    Blog Page Styles
    ======================================== */
@@ -972,4 +1284,13 @@ pre.highlight code,
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
+}
+
+/* Raleway draws * and the dagger as specks; a serif keeps them legible. */
+.pub__authors sup,
+.pub__note sup {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8em;
+  line-height: 0;
+  margin-left: 1px;
 }

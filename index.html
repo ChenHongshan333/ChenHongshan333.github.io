@@ -1,6 +1,6 @@
 ---
 layout: default
-robots: noindex
+description: 'Chen Hongshan — Computer Science undergraduate at NUS. Co-author of ORBIA (ICLR 2027); works on LLM and multimodal evaluation, retrieval, and computer graphics.'
 ---
 
 <div class="project-filter">
@@ -11,9 +11,14 @@ robots: noindex
   <button class="project-filter__btn" data-filter="UX/UI Design">UX / UI Design</button>
 </div>
 
+{% assign featured_projects = site.data.projects | where: "featured", true %}
+{% assign more_projects = site.data.projects | where_exp: "p", "p.featured != true" %}
+
+<section class="project-section">
+<p class="project-section-heading">Featured</p>
 <ul class="timeline">
 
-  {% for project in site.data.projects %}
+  {% for project in featured_projects %}
 
     <li class="timeline-inverted" data-tags="{{ project.tags | join: ',' }}">
       <div class="timeline-image">
@@ -27,6 +32,7 @@ robots: noindex
             {% else %}
               <a href="{% if project.url %}{{ project.url }}{% else %}https://github.com/{{ project.gh_user }}/{{ project.repo }}{% endif %}" target="_blank">{{ project.name }}</a>
             {% endif %}
+            {% if project.badge %}<span class="venue-badge">{{ project.badge }}</span>{% endif %}
           </h4>
           {% if project.meta %}
           <div class="project-meta">{{ project.meta }}</div>
@@ -54,3 +60,19 @@ robots: noindex
     </li>
   {% endfor %}
 </ul>
+</section>
+
+<section class="project-section">
+<p class="project-section-heading project-section-heading--more">More Projects</p>
+<ul class="project-list">
+  {% for project in more_projects %}
+    <li class="project-list__item" data-tags="{{ project.tags | join: ',' }}">
+      <a class="project-list__name" href="{% if project.url %}{{ project.url }}{% else %}https://github.com/{{ project.gh_user }}/{{ project.repo }}{% endif %}" target="_blank">{{ project.name }}</a>
+      <span class="project-list__desc">{{ project.short }}</span>
+      {% if project.tags %}
+      <span class="project-tags">{% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+</section>

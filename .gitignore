@@ -3,3 +3,6 @@ _site/
 .htaccess
 _config.yml
 .DS_Store
+
+# Unpublished manuscripts: kept locally, never committed or served.
+assets/paper/

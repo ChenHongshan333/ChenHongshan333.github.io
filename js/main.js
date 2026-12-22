@@ -143,10 +143,12 @@ $(document).ready(function () {
     var filter = $(this).data('filter');
     $('.project-filter__btn').removeClass('active');
     $(this).addClass('active');
+    // Featured timeline cards and the compact list share the same tags.
+    var $entries = $('.timeline > li, .project-list > li');
     if (filter === 'all') {
-      $('.timeline > li').show();
+      $entries.show();
     } else {
-      $('.timeline > li').each(function() {
+      $entries.each(function() {
         var tags = $(this).data('tags') || '';
         if (tags.indexOf(filter) !== -1) {
           $(this).show();
@@ -155,6 +157,13 @@ $(document).ready(function () {
         }
       });
     }
+    // Hide a section's heading when the filter leaves it empty.
+    $('.project-section').each(function () {
+      var shown = $(this).find('.timeline > li, .project-list > li').filter(function () {
+        return this.style.display !== 'none';
+      }).length;
+      $(this).toggle(shown > 0);
+    });
   });
 
   // Email dropdown: open on click, stay open while the pointer is on it, and
@@ -250,6 +259,24 @@ $(document).ready(function () {
       showCopyToast('Press Ctrl+C to copy: ' + address, false);
     });
     scheduleEmailHide(150);
+  });
+
+  // Research page: show or hide a BibTeX entry under its links row.
+  $('.pub-bibtex-toggle').click(function () {
+    var open = $(this).attr('aria-expanded') !== 'true';
+    $(this).attr('aria-expanded', open ? 'true' : 'false');
+    $('#' + $(this).attr('aria-controls')).prop('hidden', !open);
+  });
+
+  // Research page: copy a BibTeX entry.
+  $('.pub-bibtex__copy').click(function (e) {
+    e.preventDefault();
+    var text = $(this).siblings('.pub-bibtex__code').text();
+    copyText(text).then(function () {
+      showCopyToast('BibTeX copied', true);
+    }, function () {
+      showCopyToast('Select the text and press Ctrl+C to copy', false);
+    });
   });
 
   // Resume dropdown click functionality - show for 0.3s then hide

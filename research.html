@@ -1,0 +1,217 @@
+---
+layout: default
+title: Research
+description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consistency in video world models (ICLR 2027, main conference), and objective evaluation of LLM agents.'
+---
+
+<div class="about-content">
+  <nav class="page-progress" aria-label="Page sections">
+    <div class="page-progress__track"><div class="page-progress__fill"></div></div>
+    <ol class="page-progress__list">
+      <li class="page-progress__item" data-target="publications">
+        <a href="#publications"><span class="page-progress__dot"></span>
+          <span class="page-progress__label">Publications</span></a>
+      </li>
+      <li class="page-progress__item" data-target="research-experience">
+        <a href="#research-experience"><span class="page-progress__dot"></span>
+          <span class="page-progress__label">Research Experience</span></a>
+      </li>
+    </ol>
+  </nav>
+
+  <h1 id="publications">Publications</h1>
+  <hr class="section-title__divider">
+  <div class="about-section">
+
+    <!-- ORBIA (ICLR 2027) -->
+    <article class="pub" id="orbia">
+      <a class="pub__media" href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">
+        <img src="{{ site.baseurl }}/images/orbia.svg" alt="ORBIA logo">
+      </a>
+      <div class="pub__body">
+        <div class="pub__venue">
+          <span class="venue-badge">ICLR 2027</span>
+          <span class="pub__venue-note">Main Conference</span>
+        </div>
+        <h3 class="pub__title">
+          <a href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">ORBIA: Do Generated Videos
+            Form a Consistent 3D World?</a>
+        </h3>
+        <p class="pub__authors">Dongyue Lu<sup>*</sup>, Guian Fang<sup>*</sup>, Hur Lim, Yonggang Wu, Yanrong Wang,
+          <strong>Hongshan Chen</strong>, Shengju Qian, &hellip;, Wei Tsang Ooi<sup>&dagger;</sup>, Mike Zheng Shou<sup>&dagger;</sup>,
+          Shuicheng Yan<sup>&dagger;</sup></p>
+        <p class="pub__note">23 authors &middot; <sup>*</sup>equal contribution &middot; <sup>&dagger;</sup>corresponding authors</p>
+        <p class="pub__summary">A benchmark for 3D consistency in video world models across exploration and
+          revisits: does a generated video preserve the input scene, keep the content it generated, and agree with
+          itself across views?</p>
+        <p class="pub__role"><strong>My role:</strong> research ideation and proposal, benchmark and metric design,
+          data collection and curation, and synthetic data generation in Unreal Engine 5.</p>
+        <div class="pub__links">
+          <a class="pub-link" href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener noreferrer"><i
+              class="fa-regular fa-file-lines"></i>&nbsp;Paper</a>
+          <a class="pub-link" href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer"><i
+              class="fa-solid fa-globe"></i>&nbsp;Project</a>
+          <a class="pub-link" href="https://github.com/worldbench/orbia" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-github"></i>&nbsp;Code</a>
+          <a class="pub-link" href="https://huggingface.co/datasets/Orbia/Orbia" target="_blank"
+            rel="noopener noreferrer"><i class="fa-solid fa-database"></i>&nbsp;Dataset</a>
+          <button type="button" class="pub-link pub-bibtex-toggle" aria-expanded="false"
+            aria-controls="orbia-bibtex"><i class="fa-solid fa-quote-right"></i>&nbsp;BibTeX</button>
+        </div>
+        <div class="pub-bibtex" id="orbia-bibtex" hidden>
+          <button type="button" class="pub-bibtex__copy" title="Copy BibTeX">
+            <i class="fa-regular fa-copy"></i>&nbsp;Copy
+          </button>
+<pre class="pub-bibtex__code">@inproceedings{lu2027orbia,
+  title     = {Orbia: Do Generated Videos Form a Consistent {3D} World?},
+  author    = {Dongyue Lu and Guian Fang and Hur Lim
+               and Yonggang Wu and Yanrong Wang
+               and Hongshan Chen and Shengju Qian
+               and Yue Liao and Wei Chow and Lingdong Kong
+               and Tianxin Huang and Yu Yang
+               and Hongji Yang and Junchao Huang
+               and Ao Liang and Yihao Wang and Zihan Wang
+               and Rong Li and Hanlin Chen and Xin Wang
+               and Wei Tsang Ooi and Mike Zheng Shou
+               and Shuicheng Yan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+        </div>
+      </div>
+    </article>
+
+    <!-- Concierge-Bench (manuscript; the paper itself is not published here) -->
+    <article class="pub" id="concierge-bench">
+      <div class="pub__media">
+        <img src="{{ site.baseurl }}/images/eval.svg" alt="">
+      </div>
+      <div class="pub__body">
+        <div class="pub__venue">
+          <span class="venue-badge venue-badge--muted">Manuscript</span>
+        </div>
+        <h3 class="pub__title">Concierge-Bench: Subjectivity in the Task, Objectivity in the Judge</h3>
+        <p class="pub__authors"><strong>Hongshan Chen</strong><sup>*</sup>, Liwei Wu<sup>*</sup></p>
+        <p class="pub__note"><sup>*</sup>equal contribution &middot; National University of Singapore &amp; Trip.com Group</p>
+        <p class="pub__summary">LLM agents are increasingly asked to act on subjective requests, such as choosing a
+          hotel for a family trip. Concierge-Bench makes such requests gradable by writing a traveller's preferences
+          as facts that can be checked against official evidence, so grading is rule-based and needs no LLM
+          judge.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <br>
+  <br>
+
+  <h1 id="research-experience">Research Experience</h1>
+  <hr class="section-title__divider">
+  <div class="about-section course-groups">
+
+    <!-- 1) NUS Odyssey Research Programme -->
+    <details class="course-group entry">
+      <summary class="course-group__summary">
+        <span class="course-group__name entry__title">Undergraduate Researcher | NUS Odyssey Research Programme</span>
+      </summary>
+      <div class="entry__body">
+
+        <p><strong>Organisation:</strong> National University of Singapore, Singapore</p>
+
+        <p><strong>Description:</strong> Co-authored
+          <a href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">ORBIA: Do Generated
+            Videos Form a Consistent 3D World?</a>, accepted to ICLR 2027 (main conference) &mdash; a benchmark
+          evaluating 3D consistency in video world models across exploration and revisits. It tests preservation of
+          the input scene, persistence of generated content, and agreement across views.</p>
+
+        <p><strong>My Contributions:</strong></p>
+        <ul>
+          <li>Contributed to the initial research ideation and proposal, helping shape the benchmark's focus on
+            3D consistency during exploration and revisits.</li>
+          <li>Contributed to benchmark and metric design, and data collection and curation.</li>
+          <li>Co-developed simulation data in Unreal Engine 5, including scripted camera trajectories, revisit
+            paths, and per-object segmentation for controlled evaluation.</li>
+        </ul>
+
+        <p><strong>Resources:</strong>
+          <a href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">Project</a> &middot;
+          <a href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a> &middot;
+          <a href="https://huggingface.co/datasets/Orbia/Orbia" target="_blank" rel="noopener noreferrer">Dataset</a> &middot;
+          <a href="https://github.com/worldbench/orbia" target="_blank" rel="noopener noreferrer">Code</a></p>
+        <p><strong>Duration:</strong> May 2026 - Present</p>
+        <p><strong>Tech Stack:</strong> Unreal Engine 5 | Python | Video Understanding | Evaluation Protocol Design</p>
+      </div>
+    </details>
+
+    <!-- 2) Trip.com Group (Ctrip) -->
+    <details class="course-group entry">
+      <summary class="course-group__summary">
+        <span class="course-group__name entry__title">Algorithm Intern | LLM Agent Evaluation, Hotel R&amp;D</span>
+      </summary>
+      <div class="entry__body">
+
+        <p><strong>Organisation:</strong> Trip.com Group (Ctrip), Shanghai, China</p>
+
+        <p><strong>Description:</strong> An end-to-end evaluation system for LLM travel agents, owned independently
+          &mdash; corpus construction, question generation, answer keys grounded in mechanically decidable attributes,
+          automated answer-quality scoring, and leaderboards &mdash; built to produce rankings that survive re-runs,
+          addressing the non-reproducibility of LLM-as-judge grading.</p>
+
+        <p><strong>Highlights:</strong></p>
+        <ul>
+          <li>Derived a query intent taxonomy (room type, restaurants, cancellation policy, &hellip;) from real user
+            discussions via open coding with entropy-based saturation analysis, then applied engagement-weighted
+            sampling to align benchmark coverage with the observed query distribution.</li>
+          <li>Validated reliability through sample-size and ranking-stability analysis (130 questions &times; 5 models
+            &times; 3 runs = 1,950 evaluations), establishing how many items are needed before the leaderboard ordering
+            stops moving.</li>
+          <li>Engineered a concurrent Python pipeline (async workers, Playwright, cascaded LLM filtering) that crawls,
+            deduplicates, and validates real user discussions into a structured retrieval corpus.</li>
+          <li>The work led to <a href="#concierge-bench">Concierge-Bench</a>, a co-first-author manuscript.</li>
+        </ul>
+
+        <p><strong>Duration:</strong> Jun 2026 - Aug 2026</p>
+        <p><strong>Tech Stack:</strong> Python | async Python | Playwright | LLM APIs | Evaluation &amp; Metric Design |
+          Statistical Experiment Design</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- Ties the paper to its authors for search engines. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "ORBIA: Do Generated Videos Form a Consistent 3D World?",
+  "url": "https://orbia-bench.github.io/",
+  "sameAs": "https://arxiv.org/abs/2610.20693",
+  "datePublished": "2026-10-14",
+  "publication": { "@type": "PublicationEvent", "name": "International Conference on Learning Representations (ICLR 2027)" },
+  "author": [
+    { "@type": "Person", "name": "Dongyue Lu" },
+    { "@type": "Person", "name": "Guian Fang" },
+    { "@type": "Person", "name": "Hur Lim" },
+    { "@type": "Person", "name": "Yonggang Wu" },
+    { "@type": "Person", "name": "Yanrong Wang" },
+    { "@type": "Person", "name": "Hongshan Chen", "url": "{{ site.url }}{{ site.baseurl }}/" },
+    { "@type": "Person", "name": "Shengju Qian" },
+    { "@type": "Person", "name": "Yue Liao" },
+    { "@type": "Person", "name": "Wei Chow" },
+    { "@type": "Person", "name": "Lingdong Kong" },
+    { "@type": "Person", "name": "Tianxin Huang" },
+    { "@type": "Person", "name": "Yu Yang" },
+    { "@type": "Person", "name": "Hongji Yang" },
+    { "@type": "Person", "name": "Junchao Huang" },
+    { "@type": "Person", "name": "Ao Liang" },
+    { "@type": "Person", "name": "Yihao Wang" },
+    { "@type": "Person", "name": "Zihan Wang" },
+    { "@type": "Person", "name": "Rong Li" },
+    { "@type": "Person", "name": "Hanlin Chen" },
+    { "@type": "Person", "name": "Xin Wang" },
+    { "@type": "Person", "name": "Wei Tsang Ooi" },
+    { "@type": "Person", "name": "Mike Zheng Shou" },
+    { "@type": "Person", "name": "Shuicheng Yan" }
+  ]
+}
+</script>

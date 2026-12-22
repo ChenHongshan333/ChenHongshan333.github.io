@@ -1,25 +1,27 @@
-# projects section data
-- name: LLM Travel-Agent Evaluation System
-  meta: Algorithm Intern, Hotel R&D | Trip.com Group (Ctrip), Shanghai | Jun 2026 - Aug 2026
-  no_gh: true
-  desc: "An end-to-end evaluation system for LLM travel agents — corpus construction, question generation, answer keys grounded in mechanically decidable attributes, automated answer-quality scoring, and leaderboards — built to produce rankings that survive re-runs, addressing the non-reproducibility of LLM-as-judge grading. Reliability was validated through sample-size and ranking-stability analysis (130 questions × 5 models × 3 runs = 1,950 evaluations). First-author manuscript in preparation, with submission planned for late 2026."
-  img: /images/eval.svg
-  tags: [AI/ML]
-
+# Projects panel data (index.html).
+#   featured: true  -> full timeline card (with GitHub stats) under "Featured"
+#   otherwise       -> one row in the compact "More Projects" list, using `short`
+#   badge           -> venue badge next to the title (e.g. "ICLR 2027")
+# Research work (papers, internships) is written up on research.html.
 - name: "ORBIA: Do Generated Videos Form a Consistent 3D World?"
   meta: Undergraduate Researcher | NUS Odyssey Research Programme | May 2026 - Present
   no_gh: true
   url: https://orbia-bench.github.io/
+  featured: true
+  badge: ICLR 2027
   desc: |
     A benchmark for evaluating 3D consistency in video world models across exploration and revisits, testing preservation of the input scene, persistence of generated content, and agreement across views.
 
     I contributed to the initial research ideation and proposal, benchmark and metric design, and dataset construction, including data collection and curation and synthetic data generation in Unreal Engine 5.
+
+    Accepted to **ICLR 2027 (main conference)**. [Read more on the Research page](/research#orbia).
 
     [Project](https://orbia-bench.github.io/) · [Paper (arXiv)](https://arxiv.org/abs/2610.20693) · [Dataset](https://huggingface.co/datasets/Orbia/Orbia) · [Code](https://github.com/worldbench/orbia)
   img: /images/orbia.svg
   tags: [AI/ML, Computer Graphics]
 
 - name: "Seekly: Intent-Aware Conversational Product Search"
+  featured: true
   meta: TechJam 2026 Conversational E-Commerce Search Challenge | Aug 2026 - Sep 2026
   no_gh: true
   url: https://devpost.com/software/npc-union-conversational-search
@@ -28,6 +30,7 @@
   tags: [AI/ML, Software Engineering]
 
 - name: NetEase Cloud Music Intelligent Customer Support Agent (Minimal RAG)
+  featured: true
   gh_user: ChenHongshan333
   repo: NetEase-music-agent-backend-demo
   url: https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/
@@ -36,6 +39,7 @@
   tags: [AI/ML, Software Engineering]
 
 - name: Harmonia - Hierarchical Multimodal Hybrid Review Validation with Retrieval-Augmented Generation
+  featured: true
   gh_user: ChenHongshan333
   repo: harmonia
   url: https://devpost.com/software/harmonia-fnxts1
@@ -44,6 +48,7 @@
   tags: [AI/ML]
 
 - name: Grid Adventure Agent
+  short: "An A* planning agent for a tile-based puzzle game, working from structured game state or raw pixels."
   gh_user: ChenHongshan333
   repo: Grid-Adventure-Agent
   url: https://github.com/ChenHongshan333/Grid-Adventure-Agent
@@ -52,6 +57,7 @@
   tags: [AI/ML]
 
 - name: HomeRun - Co-living Mediator Dashboard
+  short: "A co-living mediator dashboard for residents of high-density shared housing (NM3243)."
   gh_user: ChenHongshan333
   repo: NM3243-HomeRun-UX-Design-Coursework
   url: https://github.com/ChenHongshan333/NM3243-HomeRun-UX-Design-Coursework
@@ -59,7 +65,8 @@
   img: /images/figma.png
   tags: [UX/UI Design]
 
-- name: PropBank - MatketPlace service
+- name: PropBank - MarketPlace service
+  short: "The MarketPlace service of PropBank, a cosplay-centred super app; individual portfolio for CS3240."
   gh_user: ChenHongshan333
   repo: PropBank-individual-portfolio
   url: https://github.com/ChenHongshan333/PropBank-individual-portfolio
@@ -68,6 +75,7 @@
   tags: [UX/UI Design]
 
 - name: Fleet Dashboard - Vehicle fleet management
+  short: "A vehicle fleet management web app built with React and Vite."
   gh_user: ChenHongshan333
   repo: fleet-dashboard
   url: https://github.com/ChenHongshan333/fleet-dashboard
@@ -76,6 +84,7 @@
   tags: [UX/UI Design]
 
 - name: Mintty - Task Manager
+  short: "A CLI-first desktop task manager in Java and JavaFX, adapted from Duke."
   gh_user: ChenHongshan333
   repo: ip
   url: https://github.com/ChenHongshan333/ip
@@ -84,6 +93,7 @@
   tags: [Software Engineering]
 
 - name: CatPals - Volunteer Operations App
+  short: "A volunteer operations app for stray-cat records on the NUS campus, adapted from AB3."
   gh_user: ChenHongshan333
   repo: tp
   url: https://github.com/ChenHongshan333/tp
@@ -92,6 +102,7 @@
   tags: [Software Engineering]
 
 - name: OpenGL Graphics Coursework (VS2022 + FreeGLUT)
+  short: "Five CS3241 assignments in C++ and FreeGLUT, from 2D transformations to ray tracing."
   gh_user: ChenHongshan333
   repo: OpenGL-Graphics-Coursework
   url: https://chenhongshan333.github.io/OpenGL-Graphics-Coursework
@@ -100,6 +111,7 @@
   tags: [Computer Graphics]
 
 - name: 3D modelling and Animation Coursework
+  short: "Blender animation and C++/OpenGL mesh processing for CS3242."
   gh_user: ChenHongshan333
   repo: 3D-Modelling-and-Animation-Coursework
   url: https://github.com/ChenHongshan333/3D-Modelling-and-Animation-Coursework

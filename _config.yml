@@ -39,4 +39,5 @@ kramdown:
 #plugins: ['jekyll-paginate']
 # 'blog.html' is excluded only while blog_enabled is false; remove it from this
 # list when re-enabling. '0824_hidden_blog.md' is an internal note, never published.
-exclude: ['README.md', 'screenshot-overview.png', 'blog.html', '0824_hidden_blog.md']
+# 'assets/paper' holds unpublished manuscripts: never built, and git-ignored.
+exclude: ['README.md', 'screenshot-overview.png', 'blog.html', '0824_hidden_blog.md', 'assets/paper']
