@@ -5,6 +5,45 @@
 @import "monokai";
 @import "timeline";
 
+/* ========================================
+   Design system
+   One accent colour, used only for emphasis; a four-step grey scale for
+   text; no text under 12px. Every text colour here is at least 4.5:1
+   on white.
+   ======================================== */
+$ink-strong: #222;      /* titles */
+$ink: #444;             /* body text */
+$ink-muted: #6b6b6b;    /* secondary text: dates, meta, notes (5.3:1) */
+$ink-subtle: #767676;   /* the smallest labels (4.5:1) */
+$line: #ececec;         /* hairlines between rows */
+$line-strong: #d6d6d6;  /* outlines of quiet buttons and tags */
+$accent: #e25440;       /* decoration only: dots, rails, borders */
+$accent-text: #c0392b;  /* red text and filled badges (5.4:1 with white) */
+$accent-text-hover: #9e2c1f;
+
+/* Raleway draws old-style figures by default, so "2026" read as "2o26". */
+body { font-variant-numeric: lining-nums; }
+
+a { color: $accent-text; }
+a:hover { color: $accent-text-hover; }
+
+/* Keep the footer at the bottom of the window when a page (or a filtered
+   project list) is shorter than the screen. */
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: $ink;
+}
+
+.content-wrapper__inner { flex: 1 0 auto; }
+
+.footer {
+  border-top: 1px solid $line;
+  font-size: 12px;
+  color: $ink-subtle;
+}
+
 /* Modifications */
 
 pre.highlight,
@@ -129,9 +168,13 @@ pre.highlight code,
   padding: 20px 0;
 }
 
+/* Lighter than the theme's 100 weight, so the titles hold together at a
+   smaller size; still the airy Roboto Slab of the cover. */
 .about-content h1 {
-  color: #333;
-  font-size: 2.5em;
+  color: $ink-strong;
+  font-size: 2em;
+  font-weight: 300;
+  letter-spacing: 0.02em;
   /* Stands in for the short divider line that used to sit under each title. */
   margin-bottom: 0.9em;
 }
@@ -145,8 +188,18 @@ pre.highlight code,
 
 .about-section {
   margin: 1.5em 0;
-  line-height: 1.8;
-  color: #555;
+  line-height: 1.7;
+  color: $ink;
+}
+
+/* The opening sentence of a page: one step up, so the eye has a place to land. */
+.about-section .about-lede {
+  font-family: "Roboto Slab", serif;
+  font-weight: 300;
+  font-size: 1.25em;
+  line-height: 1.5;
+  color: $ink-strong;
+  margin-bottom: 0.8em;
 }
 
 .about-section p {
@@ -200,14 +253,14 @@ pre.highlight code,
   gap: 11px;
   padding: 6px 0;
   text-decoration: none;
-  color: #b5b5b5;
-  font-size: 0.72em;
+  color: $ink-subtle;
+  font-size: 12px;
   letter-spacing: 0.6px;
   white-space: nowrap;
   transition: color 0.2s ease;
 }
 
-.page-progress__item a:hover { color: #e25440; }
+.page-progress__item a:hover { color: $accent-text; }
 
 .page-progress__item a:focus-visible {
   outline: 2px solid #e25440;
@@ -234,7 +287,7 @@ pre.highlight code,
 }
 
 .page-progress__item.is-active a {
-  color: #e25440;
+  color: $accent-text;
   font-weight: 700;
 }
 
@@ -289,20 +342,21 @@ pre.highlight code,
 .edu-entry__school {
   font-family: "Roboto Slab", serif;
   font-size: 1.4em;
-  color: #333;
+  color: $ink-strong;
   margin: 0;
   line-height: 1.3;
 }
 
 .edu-entry__period {
-  font-size: 0.78em;
-  color: #a0a0a0;
+  font-size: 14px;
+  color: $ink-muted;
+  font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
 
 .edu-entry__degree {
   font-style: italic;
-  color: #777;
+  color: $ink-muted;
   margin: 8px 0 18px 0;
 }
 
@@ -318,13 +372,13 @@ pre.highlight code,
 }
 
 .edu-facts dt {
-  flex: 0 0 118px;
-  font-size: 0.62em;
+  flex: 0 0 140px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.1px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: #b0b0b0;
-  line-height: 2.1;
+  color: $ink-subtle;
+  line-height: 2.2;
 }
 
 .edu-facts dd {
@@ -347,11 +401,11 @@ pre.highlight code,
 }
 
 .edu-facts__heading {
-  font-size: 0.62em;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.1px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: #b0b0b0;
+  color: $ink-subtle;
   margin: 0 0 10px 0;
 }
 
@@ -396,7 +450,7 @@ pre.highlight code,
   border-color: #e25440;
 }
 
-.course-group__summary:hover { color: #e25440; }
+.course-group__summary:hover { color: $accent-text; }
 .course-group__summary:hover::after { border-color: #e25440; }
 
 .course-group__summary:focus-visible {
@@ -411,8 +465,8 @@ pre.highlight code,
 }
 
 .course-group__count {
-  font-size: 0.68em;
-  color: #aaa;
+  font-size: 12px;
+  color: $ink-subtle;
   border: 1px solid #e4e4e4;
   border-radius: 20px;
   padding: 1px 8px;
@@ -434,9 +488,9 @@ pre.highlight code,
 .course-code {
   display: inline-block;
   min-width: 74px;
-  font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
-  font-size: 0.88em;
-  color: #999;
+  font-size: 14px;
+  color: $ink-muted;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .course-note {
@@ -447,7 +501,7 @@ pre.highlight code,
   background: #fdf3f1;
   color: #b73a28;
   border-radius: 20px;
-  font-size: 0.72em;
+  font-size: 12px;
   letter-spacing: 0.4px;
   vertical-align: 1px;
 }
@@ -529,11 +583,11 @@ pre.highlight code,
 .venue-badge {
   display: inline-block;
   padding: 1px 9px;
-  border: 1px solid #e25440;
-  background: #e25440;
+  border: 1px solid $accent-text;
+  background: $accent-text;
   color: #fff;
   border-radius: 20px;
-  font-size: 0.68em;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.6px;
   line-height: 1.7;
@@ -586,23 +640,23 @@ pre.highlight code,
 .pub__venue .venue-badge { vertical-align: 0; }
 
 .pub__venue-note {
-  font-size: 0.62em;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.1px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: #e25440;
+  color: $accent-text;
 }
 
 .about-content .pub__title {
   font-family: "Roboto Slab", serif;
   font-size: 1.15em;
   line-height: 1.4;
-  color: #333;
+  color: $ink-strong;
   margin: 0 0 8px 0;
 }
 
 .pub__title a { color: inherit; }
-.pub__title a:hover { color: #e25440; }
+.pub__title a:hover { color: $accent-text; }
 
 .about-section .pub__authors,
 .about-section .pub__note,
@@ -624,8 +678,8 @@ pre.highlight code,
 .about-section .pub__authors-legend { margin: -6px 0 12px 0; }
 
 .about-section .pub__note {
-  font-size: 0.74em;
-  color: #aaa;
+  font-size: 12px;
+  color: $ink-subtle;
   margin: 0 0 10px 0;
 }
 
@@ -645,7 +699,7 @@ pre.highlight code,
   background: #fdf3f1;
   color: #b73a28;
   border-radius: 20px;
-  font-size: 0.78em;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3px;
   line-height: 1.7;
@@ -659,13 +713,13 @@ pre.highlight code,
   border: none;
   background: none;
   font: inherit;
-  color: #e25440;
+  color: $accent-text;
   cursor: pointer;
-  border-bottom: 1px dotted #e25440;
+  border-bottom: 1px dotted $accent-text;
   line-height: 1.2;
 }
 
-.pub-authors-toggle:hover { color: #b9301c; border-bottom-color: #b9301c; }
+.pub-authors-toggle:hover { color: $accent-text-hover; border-bottom-color: $accent-text-hover; }
 
 .pub-authors-toggle:focus-visible {
   outline: 2px solid #e25440;
@@ -686,24 +740,26 @@ pre.highlight code,
 .pub-link {
   display: inline-block;
   padding: 3px 11px;
-  border: 1px solid #e25440;
+  border: 1px solid $line-strong;
   border-radius: 20px;
   font-family: "Raleway", sans-serif;
-  font-size: 0.68em;
+  font-size: 12px;
   font-weight: bold;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   line-height: 1.7;
-  color: #e25440;
+  color: #555;
   background: transparent;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
 }
 
+/* Quiet until used: red belongs to the badges, so the buttons stay grey
+   and only turn red under the pointer or while their panel is open. */
 .pub-link:hover,
 .pub-link[aria-expanded="true"] {
-  background: #e25440;
-  color: #fff;
+  border-color: $accent-text;
+  color: $accent-text;
 }
 
 .pub-link:focus-visible {
@@ -738,15 +794,15 @@ pre.highlight code,
   border: 1px solid #ddd;
   border-radius: 20px;
   background: #fff;
-  color: #999;
-  font-size: 0.68em;
+  color: $ink-muted;
+  font-size: 12px;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .pub-bibtex__copy:hover {
-  color: #e25440;
-  border-color: #e25440;
+  color: $accent-text;
+  border-color: $accent-text;
 }
 
 @media (max-width: 768px) {
@@ -767,19 +823,36 @@ pre.highlight code,
 .news-list li {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-  padding: 9px 4px;
-  border-bottom: 1px solid #ececec;
-  color: #555;
-  font-size: 0.95em;
+  gap: 14px;
+  padding: 10px 4px;
+  border-bottom: 1px solid $line;
+  color: $ink;
 }
 
+/* Every date carries a dot slot so the text column lines up; only the
+   milestones (.news-list__item--key) fill it, in the accent colour. */
 .news-list__date {
-  flex: 0 0 74px;
-  font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
-  font-size: 0.85em;
-  color: #999;
+  flex: 0 0 96px;
+  font-size: 14px;
+  color: $ink-muted;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
 }
+
+.news-list__date::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: transparent;
+  vertical-align: 1px;
+}
+
+.news-list__item--key .news-list__date::before { background: $accent; }
+
+.news-list__item--key strong { color: $ink-strong; }
 
 @media (max-width: 768px) {
   .news-list li { flex-direction: column; gap: 0; }
@@ -812,7 +885,7 @@ pre.highlight code,
   font-size: 0.9em;
 }
 
-.section-more a { color: #e25440; }
+.section-more a { color: $accent-text; }
 
 /* ---- Projects panel: one card per project, two per row ---- */
 .project-list {
@@ -826,8 +899,8 @@ pre.highlight code,
 
 .project-list__item { margin: 0; }
 
-/* In the Selected view the research projects take the whole row. */
-.project-list--selected .project-list__item--wide { grid-column: 1 / -1; }
+/* The Selected view lists its few projects one per row. */
+.project-list--selected .project-list__item { grid-column: 1 / -1; }
 
 /* The skill/publication card look: white, hairline border, soft shadow
    that lifts on hover. */
@@ -866,7 +939,7 @@ pre.highlight code,
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
-.project-list--selected .project-list__item--wide .project-card__img {
+.project-list--selected .project-list__item .project-card__img {
   flex-basis: 64px;
   width: 64px;
   height: 64px;
@@ -877,22 +950,22 @@ pre.highlight code,
 .project-card__name {
   margin: 0;
   font-family: "Roboto Slab", serif;
-  font-size: 0.95em;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.35;
 }
 
-.project-card__name a { color: #333; transition: color 0.2s ease; }
-.project-card__name a:hover { color: #e25440; }
+.project-card__name a { color: $ink-strong; transition: color 0.2s ease; }
+.project-card__name a:hover { color: $accent-text; }
 
-.project-list--selected .project-list__item--wide .project-card__name { font-size: 1.08em; }
+.project-list--selected .project-list__item .project-card__name { font-size: 20px; }
 
 .project-card__meta {
   margin: 3px 0 0 0;
-  font-size: 0.72em;
+  font-size: 13px;
   font-style: italic;
   line-height: 1.45;
-  color: #999;
+  color: $ink-muted;
 }
 
 .project-card__badges {
@@ -908,13 +981,13 @@ pre.highlight code,
 .project-card__desc {
   flex: 1 1 auto;
   margin: 0 0 12px 0;
-  font-size: 0.84em;
+  font-size: 14px;
   line-height: 1.6;
-  color: #777;
+  color: #555;
 }
 
-/* Tags above the link buttons in a half-width card; side by side in a
-   full-row card, which has the room. */
+/* Tags above the link buttons in a half-width card; side by side in the
+   full-row cards of the Selected view, which have the room. */
 .project-card__foot {
   display: flex;
   flex-direction: column;
@@ -922,7 +995,7 @@ pre.highlight code,
   gap: 8px;
 }
 
-.project-list--selected .project-list__item--wide .project-card__foot {
+.project-list--selected .project-list__item .project-card__foot {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
@@ -941,6 +1014,30 @@ pre.highlight code,
 
 @media (max-width: 768px) {
   .project-list { grid-template-columns: 1fr; }
+}
+
+/* Filter row: grey outlines; only the active filter is filled red. */
+.project-filter__btn {
+  border-color: $line-strong;
+  color: #555;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  padding: 4px 11px;
+
+  &:hover { color: $accent-text; border-color: $accent-text; }
+
+  &.active,
+  &.active:hover {
+    background: $accent-text;
+    border-color: $accent-text;
+    color: #fff;
+  }
+}
+
+.project-tag {
+  border-color: $line-strong;
+  color: $ink-subtle;
+  font-size: 12px;
 }
 
 /* ========================================
@@ -1299,10 +1396,9 @@ pre.highlight code,
   }
 }
 
+/* Ragged right: justified text opens uneven gaps between words on the web. */
 .about-section p {
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
+  text-align: left;
 }
 
 /* Raleway draws * and the dagger as specks; a serif keeps them legible. */

@@ -5,10 +5,11 @@
 #   short        one or two lines of description
 #   img          square thumbnail
 #   tags         filter categories, spelled exactly as the buttons in
-#                index.html: AI/ML, Graphics, Software, HCI & Design, Games
-#   selected     position in the default "Selected" view (1 = first);
-#                leave out to show the project under "All" and its tags only
-#   wide         spans the full row in the "Selected" view
+#                index.html: AI/ML, Graphics, Software Engineering, HCI & Design,
+#                Games
+#   selected     position in the default "Selected" view (1 = first), where
+#                every card spans the full row; leave out to show the project
+#                under "All" and its tags only
 #   badges       highlights next to the title; style is venue (solid red),
 #                soft (light red) or muted (grey)
 #   links        buttons at the bottom of the card
@@ -22,7 +23,6 @@
   img: /images/orbia.svg
   tags: [AI/ML, Graphics]
   selected: 1
-  wide: true
   badges:
     - { text: ICLR 2027, style: venue }
     - { text: 6th of 23 authors, style: soft }
@@ -38,8 +38,6 @@
   url: /research#concierge-bench
   img: /images/eval.svg
   tags: [AI/ML]
-  selected: 2
-  wide: true
   badges:
     - { text: Co-first author, style: soft }
   short: "An end-to-end evaluation system for LLM travel agents whose rankings hold up across re-runs: answer keys rest on facts that can be checked, not on an LLM judge. The work led to Concierge-Bench, a manuscript."
@@ -51,7 +49,7 @@
   url: https://chenhongshan333.github.io/cp4282-project/
   img: /images/cp4282.svg
   tags: [Graphics, AI/ML]
-  selected: 3
+  selected: 2
   badges:
     - { text: Top score in course, style: soft }
   short: "Do curved and shrinking space-time Gaussians fit video better when stored parameters are held equal? Early gains faded with full training; curved paths helped mainly on frames between the fitted ones."
@@ -64,8 +62,8 @@
   meta: TechJam 2026 Conversational E-Commerce Search Challenge
   url: https://devpost.com/software/npc-union-conversational-search
   img: /images/seekly-logo.png
-  tags: [AI/ML, Software]
-  selected: 4
+  tags: [AI/ML, Software Engineering]
+  selected: 3
   short: "A stateful shopping agent for multi-turn product search over a 50,000-item Amazon catalog. Fully offline, it found all 200 public targets, 190 of them at rank 1, at zero token cost."
   links:
     - { label: Live Demo, icon: fa-solid fa-play, url: "https://techjam-conversational-search.vercel.app/" }
@@ -76,7 +74,6 @@
   url: https://devpost.com/software/harmonia-fnxts1
   img: /images/tt.jpg
   tags: [AI/ML]
-  selected: 5
   short: "A four-stage pipeline that classifies Google location reviews, routing each from rules to FastBERT, Qwen3-8B with CLIP, and RAG verification: about 92% accuracy at about 150 ms per review."
   links:
     - { label: Devpost, icon: fa-solid fa-trophy, url: "https://devpost.com/software/harmonia-fnxts1" }
@@ -86,8 +83,7 @@
   meta: Personal project, Dec 2025 to Jan 2026
   url: https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/
   img: /images/n.png
-  tags: [AI/ML, Software]
-  selected: 6
+  tags: [AI/ML, Software Engineering]
   short: "A RAG customer-support backend in Spring Boot that declines rather than fabricates when retrieval finds no evidence. Load testing traced a connection-pool ceiling; fixing it raised throughput from 3.5 to 8.3 req/s."
   links:
     - { label: Project, icon: fa-solid fa-globe, url: "https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/" }
@@ -98,7 +94,7 @@
   url: https://github.com/ChenHongshan333/CS3249-group-project
   img: /images/cooktogether.png
   tags: [HCI & Design, AI/ML]
-  selected: 7
+  selected: 4
   short: "A voice-first cooking assistant on Ray-Ban Meta glasses: it reads each recipe step aloud, answers questions, adapts to missing ingredients, and checks progress from the cook's point of view."
   links:
     - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/CS3249-group-project" }
@@ -108,7 +104,7 @@
   url: https://chenhongshan333.itch.io/ohnomyhair
   img: /images/ohnomyhair.jpg
   tags: [Games]
-  selected: 8
+  selected: 5
   badges:
     - { text: Semifinalist, style: soft }
   short: "A hand-drawn two-player co-op puzzle platformer on one keyboard: two heroes use their hair to help each other escape a barbershop. Made in Godot."
@@ -177,7 +173,7 @@
   meta: Personal project
   url: https://github.com/ChenHongshan333/fleet-dashboard
   img: /images/car.jpg
-  tags: [HCI & Design, Software]
+  tags: [HCI & Design, Software Engineering]
   short: "A vehicle fleet management web app built with React and Vite."
   links:
     - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/fleet-dashboard" }
@@ -186,7 +182,7 @@
   meta: CS2103T Software Engineering
   url: https://github.com/ChenHongshan333/ip
   img: /images/Duke.png
-  tags: [Software]
+  tags: [Software Engineering]
   short: "A CLI-first desktop task manager in Java and JavaFX, adapted from Duke."
   links:
     - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/ip" }
@@ -195,7 +191,7 @@
   meta: CS2103T Software Engineering, team project
   url: https://github.com/ChenHongshan333/tp
   img: /images/AB3.png
-  tags: [Software]
+  tags: [Software Engineering]
   short: "A volunteer operations app for stray-cat records on the NUS campus, adapted from AddressBook Level 3."
   links:
     - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/tp" }

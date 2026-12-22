@@ -32,7 +32,7 @@ excluded from the build, so nothing there is ever served.
 
 ## Features
 
-- Project cards with a curated *Selected* view and filters: AI/ML, Graphics, Software, HCI & Design, Games
+- Project cards with a curated *Selected* view and filters: AI/ML, Graphics, Software Engineering, HCI & Design, Games, and All
 - Research page with publication cards, venue badges, author position, an expandable author list, and copyable BibTeX
 - Collapsible course and research-experience sections
 - Section progress rail on the About and Research pages that tracks scroll position
@@ -44,25 +44,43 @@ excluded from the build, so nothing there is ever served.
 
 | Project | Tags | Notes |
 | --- | --- | --- |
-| [ORBIA](https://orbia-bench.github.io/) | AI/ML, Graphics | ICLR 2027; Selected 1 (full row) |
-| Concierge-Bench: LLM travel-agent evaluation | AI/ML | Trip.com internship; Selected 2 (full row) |
-| Is Folding Worth the Storage? | Graphics, AI/ML | CP4282, top score in course; Selected 3 |
-| Seekly | AI/ML, Software | TechJam 2026; Selected 4 |
-| Harmonia | AI/ML | Selected 5 |
-| NetEase Cloud Music Support Agent | AI/ML, Software | Selected 6 |
-| CookTogether | HCI & Design, AI/ML | CS3249 group project; Selected 7 |
-| Oh No My Hair | Games | GameJamPlus 26/27 semifinalist; Selected 8 |
+| [ORBIA](https://orbia-bench.github.io/) | AI/ML, Graphics | ICLR 2027; Selected 1 |
+| Concierge-Bench: LLM travel-agent evaluation | AI/ML | Trip.com internship |
+| Is Folding Worth the Storage? | Graphics, AI/ML | CP4282, top score in course; Selected 2 |
+| Seekly | AI/ML, Software Engineering | TechJam 2026; Selected 3 |
+| Harmonia | AI/ML | |
+| NetEase Cloud Music Support Agent | AI/ML, Software Engineering | |
+| CookTogether | HCI & Design, AI/ML | CS3249 group project; Selected 4 |
+| Oh No My Hair | Games | GameJamPlus 26/27 semifinalist; Selected 5 |
 | Nightfall at NO.9 | Games | NM4260 |
 | AI for Graphics: four assignments | Graphics, AI/ML | CP4281 |
 | PaperLens | HCI & Design, AI/ML | CS3249 individual project |
 | Grid Adventure Agent | AI/ML | CS2109S |
 | HomeRun | HCI & Design | NM3243 |
 | PropBank: MarketPlace Service | HCI & Design | CS3240 |
-| Fleet Dashboard | HCI & Design, Software | |
-| Mintty | Software | CS2103T |
-| CatPals | Software | CS2103T |
+| Fleet Dashboard | HCI & Design, Software Engineering | |
+| Mintty | Software Engineering | CS2103T |
+| CatPals | Software Engineering | CS2103T |
 | OpenGL Graphics Coursework | Graphics | CS3241 |
 | 3D Modelling and Animation Coursework | Graphics | CS3242 |
+
+## Design system
+
+Defined as Sass variables at the top of `css/main.scss`. Keep to them so the
+pages stay quiet and the highlights stay visible:
+
+- **One accent, for emphasis only.** Red (`$accent-text`, `#c0392b`) is for
+  achievement badges, the active filter, and links in running text. Ordinary
+  buttons (Paper, Code, Play …) are grey outlines that turn red on hover.
+  `$accent` (`#e25440`) is for decoration only: dots, the progress rail.
+- **Four greys for text:** `$ink-strong` titles, `$ink` body, `$ink-muted`
+  dates and meta, `$ink-subtle` the smallest labels. All are at least 4.5:1
+  on white.
+- **No text under 12px.** Section titles are Roboto Slab 300 at 32px; card
+  titles Roboto Slab at 18px; body Raleway at 16px.
+- Raleway is set to lining figures (`font-variant-numeric: lining-nums`);
+  its default old-style figures make "2026" read as "2o26".
+- No emoji as icons; use Font Awesome.
 
 ## Where to edit what
 
@@ -88,14 +106,14 @@ every field. A minimal one:
   meta: CS1234 Course Name, AY26/27 Sem 1
   url: https://example.com
   img: /images/thumbnail.png        # square, about 240 x 240
-  tags: [AI/ML, Software]
+  tags: [AI/ML, Software Engineering]
   short: "One or two lines."
   links:
     - { label: Code, icon: fa-brands fa-github, url: "https://github.com/..." }
 ```
 
-- `selected: 3` puts it third in the default *Selected* view; `wide: true`
-  makes it span the row there.
+- `selected: 3` puts it third in the default *Selected* view, which shows
+  one card per row.
 - `badges:` adds highlights, e.g. `- { text: ICLR 2027, style: venue }`
   (styles: `venue`, `soft`, `muted`).
 - Tags must be spelled exactly as the filter buttons in `index.html`.
