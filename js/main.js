@@ -261,6 +261,22 @@ $(document).ready(function () {
     scheduleEmailHide(150);
   });
 
+  // Research page: switch between the short author list (ending at my name)
+  // and the full one, whose marks need the legend line under it.
+  $('.pub-authors-toggle').click(function (e) {
+    var $pub = $(this).closest('.pub');
+    var showAll = $(this).attr('aria-expanded') !== 'true';
+    $pub.find('.pub__authors-short').prop('hidden', showAll);
+    $pub.find('.pub__authors-all').prop('hidden', !showAll);
+    $pub.find('.pub__authors-legend').prop('hidden', !showAll);
+    $pub.find('.pub-authors-toggle').attr('aria-expanded', showAll ? 'true' : 'false');
+    // Keep keyboard focus on the toggle that replaced the one just pressed;
+    // a mouse click (detail > 0) needs no focus ring.
+    if (e.detail === 0) {
+      $pub.find(showAll ? '.pub__authors-all .pub-authors-toggle' : '.pub__authors-short .pub-authors-toggle').focus();
+    }
+  });
+
   // Research page: show or hide a BibTeX entry under its links row.
   $('.pub-bibtex-toggle').click(function () {
     var open = $(this).attr('aria-expanded') !== 'true';

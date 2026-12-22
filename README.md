@@ -17,8 +17,8 @@ benchmarks, metric design, RAG and vector search) and **graphics and vision**
 
 | Page | Source | Notes |
 | --- | --- | --- |
-| Home | `index.html` + `_data/projects.yml` | Projects panel: featured timeline + compact list, with domain filters |
-| About | `about.html` | Bio, news, education, skills, experience summary, activities |
+| Home | `index.html` + `_data/projects.yml` | Projects panel: featured timeline + "More Projects" card grid, with domain filters |
+| About | `about.html` | Bio, news, education, skills (one row per area), experience summary, activities |
 | Research | `research.html` | Publications (with venue badges and BibTeX) and research experience |
 | Blog | `blog.html` | **Currently hidden** — see [`0824_hidden_blog.md`](0824_hidden_blog.md) |
 
@@ -33,7 +33,7 @@ excluded from the build, so nothing there is ever served.
 ## Features
 
 - Filterable project timeline (AI/ML · Computer Graphics · Software Engineering · UX/UI Design)
-- Research page with publication cards, venue badges, and copyable BibTeX
+- Research page with publication cards, venue badges, author position, an expandable author list, and copyable BibTeX
 - Collapsible course and research-experience sections
 - Section progress rail on the About and Research pages that tracks scroll position
 - Résumé download in Chinese and English
@@ -80,8 +80,8 @@ Append an entry to `_data/projects.yml`:
   gh_user: ChenHongshan333
   repo: repo-name
   url: https://example.com        # optional; falls back to the GitHub repo
-  desc: "One or two sentences."     # shown on featured cards
-  short: "One line."                # shown in the compact list
+  desc: "Two or three lines."      # shown on featured cards
+  short: "One line."                # shown on the More Projects card
   img: /images/thumbnail.png
   tags: [AI/ML, Software Engineering]
 ```
@@ -89,10 +89,12 @@ Append an entry to `_data/projects.yml`:
 Optional keys:
 
 - `featured: true` — shows the project as a full timeline card under
-  *Featured*; without it, the project is one row under *More Projects*
+  *Featured*; without it, the project is a small card in the *More Projects* grid.
+  Featured cards end with a row of link buttons written as
+  `<div class="pub__links"><a class="pub-link" …>…</a></div>` inside `desc`
 - `badge:` — a venue badge next to the title, e.g. `ICLR 2027`
-- `no_gh: true` — hides the GitHub star/fork/watcher row (used for the
-  ORBIA and Seekly entries)
+- `no_gh: true` — hides the GitHub star/fork/watcher row (set on every
+  featured entry, which link out with buttons instead)
 - `meta:` — a small line under the title, for a role and date range
 
 The filter buttons in `index.html` are matched against `tags` as substrings, so

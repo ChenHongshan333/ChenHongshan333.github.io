@@ -20,7 +20,6 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
   </nav>
 
   <h1 id="publications">Publications</h1>
-  <hr class="section-title__divider">
   <div class="about-section">
 
     <!-- ORBIA (ICLR 2027) -->
@@ -37,10 +36,21 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
           <a href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">ORBIA: Do Generated Videos
             Form a Consistent 3D World?</a>
         </h3>
-        <p class="pub__authors">Dongyue Lu<sup>*</sup>, Guian Fang<sup>*</sup>, Hur Lim, Yonggang Wu, Yanrong Wang,
-          <strong>Hongshan Chen</strong>, Shengju Qian, &hellip;, Wei Tsang Ooi<sup>&dagger;</sup>, Mike Zheng Shou<sup>&dagger;</sup>,
-          Shuicheng Yan<sup>&dagger;</sup></p>
-        <p class="pub__note">23 authors &middot; <sup>*</sup>equal contribution &middot; <sup>&dagger;</sup>corresponding authors</p>
+        <!-- Short list ends at my name (6th of 23); the full list, with the
+             equal-contribution and corresponding-author marks, opens on demand. -->
+        <p class="pub__authors">
+          <span class="pub__authors-short">Dongyue Lu, Guian Fang, Hur Lim, Yonggang Wu, Yanrong Wang,
+            <strong>Hongshan Chen</strong>, and <button type="button" class="pub-authors-toggle"
+              aria-expanded="false" aria-controls="orbia-authors">17 others</button></span>
+          <span class="pub__authors-all" id="orbia-authors" hidden>Dongyue Lu<sup>*</sup>, Guian Fang<sup>*</sup>, Hur Lim, Yonggang Wu, Yanrong Wang, <strong>Hongshan Chen</strong>, Shengju Qian, Yue Liao, Wei Chow, Lingdong Kong, Tianxin Huang, Yu Yang, Hongji Yang, Junchao Huang, Ao Liang, Yihao Wang, Zihan Wang, Rong Li, Hanlin Chen, Xin Wang, Wei Tsang Ooi<sup>&dagger;</sup>, Mike Zheng Shou<sup>&dagger;</sup>, Shuicheng Yan<sup>&dagger;</sup>
+            <button type="button" class="pub-authors-toggle" aria-expanded="true"
+              aria-controls="orbia-authors">show fewer</button></span>
+          <span class="author-position">6th of 23 authors</span>
+        </p>
+        <p class="pub__note pub__authors-legend" hidden>
+          <span><sup>*</sup>Equal contribution</span>
+          <span><sup>&dagger;</sup>Corresponding authors</span>
+        </p>
         <p class="pub__summary">A benchmark for 3D consistency in video world models across exploration and
           revisits: does a generated video preserve the input scene, keep the content it generated, and agree with
           itself across views?</p>
@@ -91,8 +101,8 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
           <span class="venue-badge venue-badge--muted">Manuscript</span>
         </div>
         <h3 class="pub__title">Concierge-Bench: Subjectivity in the Task, Objectivity in the Judge</h3>
-        <p class="pub__authors"><strong>Hongshan Chen</strong><sup>*</sup>, Liwei Wu<sup>*</sup></p>
-        <p class="pub__note"><sup>*</sup>equal contribution &middot; National University of Singapore &amp; Trip.com Group</p>
+        <p class="pub__authors"><strong>Hongshan Chen</strong>, Liwei Wu
+          <span class="author-position">Co-first author</span></p>
         <p class="pub__summary">LLM agents are increasingly asked to act on subjective requests, such as choosing a
           hotel for a family trip. Concierge-Bench makes such requests gradable by writing a traveller's preferences
           as facts that can be checked against official evidence, so grading is rule-based and needs no LLM
@@ -106,7 +116,6 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
   <br>
 
   <h1 id="research-experience">Research Experience</h1>
-  <hr class="section-title__divider">
   <div class="about-section course-groups">
 
     <!-- 1) NUS Odyssey Research Programme -->
@@ -133,11 +142,6 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
             paths, and per-object segmentation for controlled evaluation.</li>
         </ul>
 
-        <p><strong>Resources:</strong>
-          <a href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">Project</a> &middot;
-          <a href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a> &middot;
-          <a href="https://huggingface.co/datasets/Orbia/Orbia" target="_blank" rel="noopener noreferrer">Dataset</a> &middot;
-          <a href="https://github.com/worldbench/orbia" target="_blank" rel="noopener noreferrer">Code</a></p>
         <p><strong>Duration:</strong> May 2026 - Present</p>
         <p><strong>Tech Stack:</strong> Unreal Engine 5 | Python | Video Understanding | Evaluation Protocol Design</p>
       </div>

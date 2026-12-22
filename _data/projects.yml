@@ -1,6 +1,6 @@
 # Projects panel data (index.html).
-#   featured: true  -> full timeline card (with GitHub stats) under "Featured"
-#   otherwise       -> one row in the compact "More Projects" list, using `short`
+#   featured: true  -> full timeline card under "Featured"; keep `desc` to 2-3 lines
+#   otherwise       -> small card in the "More Projects" grid, using `short`
 #   badge           -> venue badge next to the title (e.g. "ICLR 2027")
 # Research work (papers, internships) is written up on research.html.
 - name: "ORBIA: Do Generated Videos Form a Consistent 3D World?"
@@ -10,13 +10,9 @@
   featured: true
   badge: ICLR 2027
   desc: |
-    A benchmark for evaluating 3D consistency in video world models across exploration and revisits, testing preservation of the input scene, persistence of generated content, and agreement across views.
+    A benchmark for 3D consistency in video world models across exploration and revisits. I contributed to the research ideation, benchmark and metric design, and synthetic data generation in Unreal Engine 5.
 
-    I contributed to the initial research ideation and proposal, benchmark and metric design, and dataset construction, including data collection and curation and synthetic data generation in Unreal Engine 5.
-
-    Accepted to **ICLR 2027 (main conference)**. [Read more on the Research page](/research#orbia).
-
-    [Project](https://orbia-bench.github.io/) · [Paper (arXiv)](https://arxiv.org/abs/2610.20693) · [Dataset](https://huggingface.co/datasets/Orbia/Orbia) · [Code](https://github.com/worldbench/orbia)
+    <div class="pub__links"><a class="pub-link" href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i>&nbsp;Paper</a><a class="pub-link" href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i>&nbsp;Project</a><a class="pub-link" href="https://github.com/worldbench/orbia" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a><a class="pub-link" href="/research#orbia"><i class="fa-solid fa-arrow-right"></i>&nbsp;Details</a></div>
   img: /images/orbia.svg
   tags: [AI/ML, Computer Graphics]
 
@@ -25,7 +21,10 @@
   meta: TechJam 2026 Conversational E-Commerce Search Challenge | Aug 2026 - Sep 2026
   no_gh: true
   url: https://devpost.com/software/npc-union-conversational-search
-  desc: "A stateful shopping agent for multi-turn search over a frozen 50,000-product Amazon catalog. Seekly combines reversible constraint memory, intent-aware clarification, exact and fielded BM25 retrieval, weighted reciprocal-rank fusion, and progressive exposure. Its deterministic, fully offline configuration found all 200 public targets, placing 190 at rank 1 (Hit Rate@10 1.000, MRR 0.965853, MTTC 2.305) with zero token cost. [Explore the live demo](https://techjam-conversational-search.vercel.app/) or [view the source on GitHub](https://github.com/ChenHongshan333/techjam-conversational-search)."
+  desc: |
+    A stateful shopping agent for multi-turn product search over a 50,000-item Amazon catalog. Its fully offline configuration found all 200 public targets, 190 of them at rank 1, at zero token cost.
+
+    <div class="pub__links"><a class="pub-link" href="https://techjam-conversational-search.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-play"></i>&nbsp;Live Demo</a><a class="pub-link" href="https://github.com/ChenHongshan333/techjam-conversational-search" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a></div>
   img: /images/seekly-logo.png
   tags: [AI/ML, Software Engineering]
 
@@ -34,7 +33,11 @@
   gh_user: ChenHongshan333
   repo: NetEase-music-agent-backend-demo
   url: https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/
-  desc: "A RAG support-agent backend in Spring Boot with top-K retrieval and query normalisation, plus a no-evidence refusal gate that short-circuits generation when retrieval returns zero hits — trading answer coverage for groundedness so the agent declines rather than fabricates. A load-testing harness (500 requests @ concurrency 20) diagnosed a JDBC connection-pool ceiling, raising throughput 3.5 → 8.3 req/s."
+  no_gh: true
+  desc: |
+    A RAG customer-support backend in Spring Boot with a no-evidence refusal gate, so the agent declines rather than fabricates. Load testing traced a connection-pool ceiling; fixing it raised throughput from 3.5 to 8.3 req/s.
+
+    <div class="pub__links"><a class="pub-link" href="https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i>&nbsp;Project</a><a class="pub-link" href="https://github.com/ChenHongshan333/NetEase-music-agent-backend-demo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a></div>
   img: /images/n.png
   tags: [AI/ML, Software Engineering]
 
@@ -43,7 +46,11 @@
   gh_user: ChenHongshan333
   repo: harmonia
   url: https://devpost.com/software/harmonia-fnxts1
-  desc: "A 4-stage cascaded multimodal pipeline for four-way review-quality classification on Google location reviews: rule-based filtering → FastBERT with entropy-based confidence routing → Qwen3-8B + CLIP text–image alignment → RAG verification over a FAISS index, served via vLLM. Reaches ~92% accuracy at ~150ms/sample — roughly 5 points above the latency-matched blend of the two endpoint models."
+  no_gh: true
+  desc: |
+    A four-stage multimodal pipeline that classifies Google location reviews, routing each one from rules to FastBERT, Qwen3-8B with CLIP, and RAG verification. It reaches about 92% accuracy at about 150 ms per review.
+
+    <div class="pub__links"><a class="pub-link" href="https://devpost.com/software/harmonia-fnxts1" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-trophy"></i>&nbsp;Devpost</a><a class="pub-link" href="https://github.com/ChenHongshan333/harmonia" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a></div>
   img: /images/tt.jpg
   tags: [AI/ML]
 

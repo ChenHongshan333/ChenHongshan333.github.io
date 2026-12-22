@@ -132,7 +132,8 @@ pre.highlight code,
 .about-content h1 {
   color: #333;
   font-size: 2.5em;
-  margin-bottom: 0.5em;
+  /* Stands in for the short divider line that used to sit under each title. */
+  margin-bottom: 0.9em;
 }
 
 .about-content h2 {
@@ -355,8 +356,10 @@ pre.highlight code,
 }
 
 /* ---- Collapsible disclosure (shared by courses, experience, projects) ---- */
+/* Rows are separated by their bottom borders only; no rule above the first
+   row, so a list never draws a line straight under its heading. */
 .course-groups {
-  border-top: 1px solid #ececec;
+  border-top: none;
 }
 
 .course-group {
@@ -481,97 +484,28 @@ pre.highlight code,
   margin-bottom: 1em;
 }
 
-/* ---- Skills ---- */
-.skills-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  align-items: center;
-  margin: 0 0 1.4em 0;
-  font-size: 0.72em;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  font-weight: 700;
-}
-
-.skills-legend__item::before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-right: 6px;
-  vertical-align: baseline;
-  border: 1px solid;
-}
-
-.skills-legend__item--proficient { color: #c0392b; }
-.skills-legend__item--proficient::before { background: #f6c3ba; border-color: #e08877; }
-.skills-legend__item--working { color: #555; }
-.skills-legend__item--working::before { background: #dcdcdc; border-color: #bdbdbd; }
-.skills-legend__item--basic { color: #8d8d8d; }
-.skills-legend__item--basic::before { background: #f2f2f2; border-color: #d8d8d8; }
-.skills-legend__item--familiar { color: #a8a8a8; }
-.skills-legend__item--familiar::before { background: #fff; border-color: #e2e2e2; }
-
-.skills-grid {
+/* ---- Skills: one row per area, label on the left ---- */
+.skill-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(278px, 1fr));
-  gap: 20px;
-  margin: 0 0 1.5em 0;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: baseline;
+  padding: 12px 4px;
+  border-bottom: 1px solid #ececec;
 }
 
-.skill-card {
-  background: #fff;
-  border: 1px solid #ececec;
-  border-radius: 4px;
-  padding: 20px 22px 10px 22px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  transition: box-shadow 0.3s ease;
-}
+.skill-row:first-child { padding-top: 0; }
 
-.skill-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
-}
-
-.skill-card__kicker {
-  font-size: 0.62em;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: #e25440;
-  margin-bottom: 3px;
-}
-
-.skill-card__title {
+.skill-row__label {
   font-family: "Roboto Slab", serif;
-  font-size: 1.05em;
+  font-size: 0.95em;
   color: #333;
-  margin: 0 0 14px 0;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #f0f0f0;
-  line-height: 1.35;
-}
-
-.skill-level {
-  margin-bottom: 14px;
-}
-
-.skill-level__label {
-  display: block;
-  font-size: 0.6em;
-  font-weight: 700;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  line-height: 1.4;
-  margin-bottom: 6px;
 }
 
 .skill-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -579,56 +513,17 @@ pre.highlight code,
   display: inline-block;
   max-width: 100%;
   padding: 3px 10px;
-  border: 1px solid;
+  border: 1px solid #d8d8d8;
   border-radius: 20px;
+  background: #f7f7f7;
+  color: #555;
   font-size: 0.78em;
   line-height: 1.5;
 }
 
-.skill-level--proficient .skill-level__label { color: #c0392b; }
-.skill-level--proficient .skill-chip {
-  border-color: #ecb5a9;
-  background: #fdf3f1;
-  color: #b73a28;
-}
-
-.skill-level--working .skill-level__label { color: #666; }
-.skill-level--working .skill-chip {
-  border-color: #d8d8d8;
-  background: #f7f7f7;
-  color: #555;
-}
-
-.skill-level--basic .skill-level__label { color: #8d8d8d; }
-.skill-level--basic .skill-chip {
-  border-color: #e4e4e4;
-  background: #fcfcfc;
-  color: #888;
-}
-
-.skill-level--familiar .skill-level__label { color: #a8a8a8; }
-.skill-level--familiar .skill-chip {
-  border-color: #eee;
-  background: #fff;
-  color: #a0a0a0;
-  font-style: italic;
-}
-
 @media (max-width: 768px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .skill-row { grid-template-columns: 1fr; }
 }
-
-/* Chips coloured by their own level, for cards that list one flat set of
-   chips instead of a row per level. Same colours as the per-level rows. */
-.skill-chip--proficient { border-color: #ecb5a9; background: #fdf3f1; color: #b73a28; }
-.skill-chip--working    { border-color: #d8d8d8; background: #f7f7f7; color: #555; }
-.skill-chip--basic      { border-color: #e4e4e4; background: #fcfcfc; color: #888; }
-.skill-chip--familiar   { border-color: #eee; background: #fff; color: #a0a0a0; font-style: italic; }
-
-.skill-card .skill-chips { margin-bottom: 12px; }
 
 /* ---- Venue badge (publications, project timeline) ---- */
 .venue-badge {
@@ -661,7 +556,7 @@ pre.highlight code,
   border-bottom: 1px solid #ececec;
 }
 
-.pub:first-child { border-top: 1px solid #ececec; }
+.pub:first-child { padding-top: 0; }
 
 .pub__media {
   flex: 0 0 108px;
@@ -720,10 +615,13 @@ pre.highlight code,
 .about-section .pub__authors {
   font-size: 0.9em;
   color: #666;
-  margin: 0 0 2px 0;
+  margin: 0 0 12px 0;
 }
 
-.pub__authors strong { color: #333; }
+/* Keep my name on one line so it never splits across the wrap. */
+.pub__authors strong { color: #333; white-space: nowrap; }
+
+.about-section .pub__authors-legend { margin: -6px 0 12px 0; }
 
 .about-section .pub__note {
   font-size: 0.74em;
@@ -736,6 +634,45 @@ pre.highlight code,
   font-size: 0.95em;
   margin: 0 0 8px 0;
 }
+
+/* Author position, e.g. "6th of 23 authors": the same pill as the venue
+   badge, in its lighter tint. */
+.author-position {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 9px;
+  border: 1px solid #ecb5a9;
+  background: #fdf3f1;
+  color: #b73a28;
+  border-radius: 20px;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.7;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* "17 others" / "show fewer": reads as a link inside the author line. */
+.pub-authors-toggle {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #e25440;
+  cursor: pointer;
+  border-bottom: 1px dotted #e25440;
+  line-height: 1.2;
+}
+
+.pub-authors-toggle:hover { color: #b9301c; border-bottom-color: #b9301c; }
+
+.pub-authors-toggle:focus-visible {
+  outline: 2px solid #e25440;
+  outline-offset: 2px;
+}
+
+.pub__authors-legend span + span { margin-left: 16px; }
 
 .pub__links {
   display: flex;
@@ -823,8 +760,9 @@ pre.highlight code,
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid #ececec;
 }
+
+.news-list li:first-child { padding-top: 0; }
 
 .news-list li {
   display: flex;
@@ -878,51 +816,92 @@ pre.highlight code,
 }
 
 .project-section-heading--more {
-  margin-top: 70px;
+  margin-top: 40px;
 }
 
 .project-list {
   list-style: none;
   margin: 0 0 40px 0;
   padding: 0;
-  border-top: 1px solid #ececec;
-}
-
-/* Two fixed lines per row: name + tags, then the one-line summary. */
-.project-list__item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "name tags"
-    "desc desc";
-  gap: 2px 14px;
-  align-items: baseline;
-  padding: 12px 4px;
-  border-bottom: 1px solid #ececec;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.project-list__name {
-  grid-area: name;
+/* Grid cards share the skill/publication card look: white, hairline border,
+   soft shadow that lifts on hover. */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box; /* height: 100% must include the padding */
+  height: 100%;
+  padding: 16px 18px 12px 18px;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  color: inherit;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.project-card:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid #e25440;
+  outline-offset: 2px;
+}
+
+.project-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.project-card__img {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 20%;
+  background: #fff;
+}
+
+.project-card__name {
   font-family: "Roboto Slab", serif;
-  font-size: 0.95em;
+  font-size: 0.92em;
+  line-height: 1.35;
   color: #333;
+  transition: color 0.2s ease;
 }
 
-.project-list__name:hover { color: #e25440; }
+.project-card:hover .project-card__name { color: #e25440; }
 
-.project-list__desc {
-  grid-area: desc;
-  font-size: 0.88em;
+.project-card__desc {
+  flex: 1 1 auto;
+  font-size: 0.84em;
+  line-height: 1.6;
   color: #777;
 }
 
-.project-list__item .project-tags {
-  grid-area: tags;
-  margin: 0;
-  white-space: nowrap;
+.project-card .project-tags { margin: 10px 0 0 0; }
+
+@media (max-width: 768px) {
+  .project-list { grid-template-columns: 1fr; }
 }
 
 .timeline-heading .venue-badge { margin-left: 4px; }
+
+/* Featured cards: tighter spacing and a wider text column than the theme's
+   default, so the "More Projects" grid starts sooner. The image circle
+   (left 9%, up to 150px wide) overlaps the text from about 72%, so 70%. */
+@media (min-width: 768px) {
+  .project-section .timeline > li { margin-bottom: 56px; }
+  .project-section .timeline > li.timeline-inverted > .timeline-panel { width: 70%; }
+}
 
 /* ========================================
    Blog Page Styles

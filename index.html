@@ -67,11 +67,16 @@ description: 'Chen Hongshan — Computer Science undergraduate at NUS. Co-author
 <ul class="project-list">
   {% for project in more_projects %}
     <li class="project-list__item" data-tags="{{ project.tags | join: ',' }}">
-      <a class="project-list__name" href="{% if project.url %}{{ project.url }}{% else %}https://github.com/{{ project.gh_user }}/{{ project.repo }}{% endif %}" target="_blank">{{ project.name }}</a>
-      <span class="project-list__desc">{{ project.short }}</span>
-      {% if project.tags %}
-      <span class="project-tags">{% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}</span>
-      {% endif %}
+      <a class="project-card" href="{% if project.url %}{{ project.url }}{% else %}https://github.com/{{ project.gh_user }}/{{ project.repo }}{% endif %}" target="_blank" rel="noopener noreferrer">
+        <span class="project-card__head">
+          <img class="project-card__img" src="{{ project.img | prepend: site.baseurl }}" alt="">
+          <span class="project-card__name">{{ project.name }}</span>
+        </span>
+        <span class="project-card__desc">{{ project.short }}</span>
+        {% if project.tags %}
+        <span class="project-tags">{% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}</span>
+        {% endif %}
+      </a>
     </li>
   {% endfor %}
 </ul>
