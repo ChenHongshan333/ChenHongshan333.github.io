@@ -17,7 +17,7 @@ benchmarks, metric design, RAG and vector search) and **graphics and vision**
 
 | Page | Source | Notes |
 | --- | --- | --- |
-| Home | `index.html` + `_data/projects.yml` | Projects panel: featured timeline + "More Projects" card grid, with domain filters |
+| Home | `index.html` + `_data/projects.yml` | Projects panel: one card per project; a *Selected* view (default) plus category filters |
 | About | `about.html` | Bio, news, education, skills (one row per area), experience summary, activities |
 | Research | `research.html` | Publications (with venue badges and BibTeX) and research experience |
 | Blog | `blog.html` | **Currently hidden** — see [`0824_hidden_blog.md`](0824_hidden_blog.md) |
@@ -32,7 +32,7 @@ excluded from the build, so nothing there is ever served.
 
 ## Features
 
-- Filterable project timeline (AI/ML · Computer Graphics · Software Engineering · UX/UI Design)
+- Project cards with a curated *Selected* view and filters: AI/ML, Graphics, Software, HCI & Design, Games
 - Research page with publication cards, venue badges, author position, an expandable author list, and copyable BibTeX
 - Collapsible course and research-experience sections
 - Section progress rail on the About and Research pages that tracks scroll position
@@ -40,22 +40,29 @@ excluded from the build, so nothing there is ever served.
 - Click-to-copy email addresses with a confirmation toast
 - Social links (LinkedIn, GitHub)
 
-## Projects featured
+## Projects
 
-| Project | Tags | Tech |
+| Project | Tags | Notes |
 | --- | --- | --- |
-| [ORBIA: Do Generated Videos Form a Consistent 3D World?](https://orbia-bench.github.io/) *(ICLR 2027)* | AI/ML, Computer Graphics | Unreal Engine 5, Python |
-| Seekly — Intent-Aware Conversational Product Search | AI/ML, Software Engineering | Python, BM25, RRF, SQLite, Vercel |
-| NetEase Cloud Music Support Agent | AI/ML, Software Engineering | Java, Spring Boot, RAG, Redis, Docker |
-| Harmonia — Multimodal Hybrid Review Validation | AI/ML | Python, FastBERT, CLIP, FAISS, Qwen, vLLM |
-| Grid Adventure Agent | AI/ML | Python, PyTorch, A\* search |
-| HomeRun — Co-living Mediator Dashboard | UX/UI Design | Figma, Miro |
-| PropBank — MarketPlace Service | UX/UI Design | Figma, Next.js, TypeScript |
-| Fleet Dashboard | UX/UI Design | React, Vite |
-| Mintty — Task Manager | Software Engineering | Java 17, JavaFX |
-| CatPals — Volunteer Operations App | Software Engineering | Java 17, JavaFX, Git |
-| OpenGL Graphics Coursework | Computer Graphics | C++, OpenGL, FreeGLUT |
-| 3D Modelling and Animation Coursework | Computer Graphics | C++, OpenGL, Blender |
+| [ORBIA](https://orbia-bench.github.io/) | AI/ML, Graphics | ICLR 2027; Selected 1 (full row) |
+| Concierge-Bench: LLM travel-agent evaluation | AI/ML | Trip.com internship; Selected 2 (full row) |
+| Is Folding Worth the Storage? | Graphics, AI/ML | CP4282, top score in course; Selected 3 |
+| Seekly | AI/ML, Software | TechJam 2026; Selected 4 |
+| Harmonia | AI/ML | Selected 5 |
+| NetEase Cloud Music Support Agent | AI/ML, Software | Selected 6 |
+| CookTogether | HCI & Design, AI/ML | CS3249 group project; Selected 7 |
+| Oh No My Hair | Games | GameJamPlus 26/27 semifinalist; Selected 8 |
+| Nightfall at NO.9 | Games | NM4260 |
+| AI for Graphics: four assignments | Graphics, AI/ML | CP4281 |
+| PaperLens | HCI & Design, AI/ML | CS3249 individual project |
+| Grid Adventure Agent | AI/ML | CS2109S |
+| HomeRun | HCI & Design | NM3243 |
+| PropBank: MarketPlace Service | HCI & Design | CS3240 |
+| Fleet Dashboard | HCI & Design, Software | |
+| Mintty | Software | CS2103T |
+| CatPals | Software | CS2103T |
+| OpenGL Graphics Coursework | Graphics | CS3241 |
+| 3D Modelling and Animation Coursework | Graphics | CS3242 |
 
 ## Where to edit what
 
@@ -73,32 +80,25 @@ excluded from the build, so nothing there is ever served.
 
 ### Adding a project
 
-Append an entry to `_data/projects.yml`:
+Add an entry to `_data/projects.yml`; the comment at the top of that file lists
+every field. A minimal one:
 
 ```yaml
 - name: Project Name
-  gh_user: ChenHongshan333
-  repo: repo-name
-  url: https://example.com        # optional; falls back to the GitHub repo
-  desc: "Two or three lines."      # shown on featured cards
-  short: "One line."                # shown on the More Projects card
-  img: /images/thumbnail.png
-  tags: [AI/ML, Software Engineering]
+  meta: CS1234 Course Name, AY26/27 Sem 1
+  url: https://example.com
+  img: /images/thumbnail.png        # square, about 240 x 240
+  tags: [AI/ML, Software]
+  short: "One or two lines."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/..." }
 ```
 
-Optional keys:
-
-- `featured: true` — shows the project as a full timeline card under
-  *Featured*; without it, the project is a small card in the *More Projects* grid.
-  Featured cards end with a row of link buttons written as
-  `<div class="pub__links"><a class="pub-link" …>…</a></div>` inside `desc`
-- `badge:` — a venue badge next to the title, e.g. `ICLR 2027`
-- `no_gh: true` — hides the GitHub star/fork/watcher row (set on every
-  featured entry, which link out with buttons instead)
-- `meta:` — a small line under the title, for a role and date range
-
-The filter buttons in `index.html` are matched against `tags` as substrings, so
-no tag may be a substring of another.
+- `selected: 3` puts it third in the default *Selected* view; `wide: true`
+  makes it span the row there.
+- `badges:` adds highlights, e.g. `- { text: ICLR 2027, style: venue }`
+  (styles: `venue`, `soft`, `muted`).
+- Tags must be spelled exactly as the filter buttons in `index.html`.
 
 ## Local development
 

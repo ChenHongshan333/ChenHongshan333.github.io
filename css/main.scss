@@ -439,7 +439,7 @@ pre.highlight code,
   color: #999;
 }
 
-.course-ongoing {
+.course-note {
   display: inline-block;
   margin-left: 8px;
   padding: 1px 8px;
@@ -458,7 +458,7 @@ pre.highlight code,
     min-width: 0;
   }
 
-  .course-ongoing { margin-left: 0; }
+  .course-note { margin-left: 0; }
 }
 
 /* Experience / project entries reuse the disclosure pattern */
@@ -799,26 +799,22 @@ pre.highlight code,
   hyphens: manual;
 }
 
+.exp-brief__list {
+  margin: 8px 0 0 0;
+  padding-left: 1.2em;
+  color: #555;
+  font-size: 0.92em;
+}
+
+.exp-brief__list li { margin: 2px 0; }
+
 .section-more {
   font-size: 0.9em;
 }
 
 .section-more a { color: #e25440; }
 
-/* ---- Projects panel: featured timeline + compact list ---- */
-.project-section-heading {
-  font-size: 0.62em;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-  color: #b0b0b0;
-  margin: 0 0 24px 0;
-}
-
-.project-section-heading--more {
-  margin-top: 40px;
-}
-
+/* ---- Projects panel: one card per project, two per row ---- */
 .project-list {
   list-style: none;
   margin: 0 0 40px 0;
@@ -828,19 +824,23 @@ pre.highlight code,
   gap: 16px;
 }
 
-/* Grid cards share the skill/publication card look: white, hairline border,
-   soft shadow that lifts on hover. */
+.project-list__item { margin: 0; }
+
+/* In the Selected view the research projects take the whole row. */
+.project-list--selected .project-list__item--wide { grid-column: 1 / -1; }
+
+/* The skill/publication card look: white, hairline border, soft shadow
+   that lifts on hover. */
 .project-card {
   display: flex;
   flex-direction: column;
   box-sizing: border-box; /* height: 100% must include the padding */
   height: 100%;
-  padding: 16px 18px 12px 18px;
+  padding: 16px 18px 14px 18px;
   background: #fff;
   border: 1px solid #ececec;
   border-radius: 4px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  color: inherit;
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
@@ -849,58 +849,98 @@ pre.highlight code,
   transform: translateY(-2px);
 }
 
-.project-card:focus-visible {
-  outline: 2px solid #e25440;
-  outline-offset: 2px;
-}
-
 .project-card__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   margin-bottom: 8px;
 }
 
 .project-card__img {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  object-fit: contain; /* logos such as Seekly's are wider than tall */
   border-radius: 20%;
   background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
+
+.project-list--selected .project-list__item--wide .project-card__img {
+  flex-basis: 64px;
+  width: 64px;
+  height: 64px;
+}
+
+.project-card__heading { min-width: 0; }
 
 .project-card__name {
+  margin: 0;
   font-family: "Roboto Slab", serif;
-  font-size: 0.92em;
+  font-size: 0.95em;
+  font-weight: 400;
   line-height: 1.35;
-  color: #333;
-  transition: color 0.2s ease;
 }
 
-.project-card:hover .project-card__name { color: #e25440; }
+.project-card__name a { color: #333; transition: color 0.2s ease; }
+.project-card__name a:hover { color: #e25440; }
+
+.project-list--selected .project-list__item--wide .project-card__name { font-size: 1.08em; }
+
+.project-card__meta {
+  margin: 3px 0 0 0;
+  font-size: 0.72em;
+  font-style: italic;
+  line-height: 1.45;
+  color: #999;
+}
+
+.project-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px 0;
+}
+
+.project-card__badges .author-position,
+.project-card__badges .venue-badge { margin-left: 0; vertical-align: 0; }
 
 .project-card__desc {
   flex: 1 1 auto;
+  margin: 0 0 12px 0;
   font-size: 0.84em;
   line-height: 1.6;
   color: #777;
 }
 
-.project-card .project-tags { margin: 10px 0 0 0; }
+/* Tags above the link buttons in a half-width card; side by side in a
+   full-row card, which has the room. */
+.project-card__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.project-list--selected .project-list__item--wide .project-card__foot {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-card .project-tags { margin: 0; }
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.project-card__links .pub-link { padding: 2px 9px; }
 
 @media (max-width: 768px) {
   .project-list { grid-template-columns: 1fr; }
-}
-
-.timeline-heading .venue-badge { margin-left: 4px; }
-
-/* Featured cards: tighter spacing and a wider text column than the theme's
-   default, so the "More Projects" grid starts sooner. The image circle
-   (left 9%, up to 150px wide) overlaps the text from about 72%, so 70%. */
-@media (min-width: 768px) {
-  .project-section .timeline > li { margin-bottom: 56px; }
-  .project-section .timeline > li.timeline-inverted > .timeline-panel { width: 70%; }
 }
 
 /* ========================================

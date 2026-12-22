@@ -1,127 +1,219 @@
-# Projects panel data (index.html).
-#   featured: true  -> full timeline card under "Featured"; keep `desc` to 2-3 lines
-#   otherwise       -> small card in the "More Projects" grid, using `short`
-#   badge           -> venue badge next to the title (e.g. "ICLR 2027")
-# Research work (papers, internships) is written up on research.html.
-- name: "ORBIA: Do Generated Videos Form a Consistent 3D World?"
-  meta: Undergraduate Researcher | NUS Odyssey Research Programme | May 2026 - Present
-  no_gh: true
-  url: https://orbia-bench.github.io/
-  featured: true
-  badge: ICLR 2027
-  desc: |
-    A benchmark for 3D consistency in video world models across exploration and revisits. I contributed to the research ideation, benchmark and metric design, and synthetic data generation in Unreal Engine 5.
+# Projects panel data (index.html). Every project renders as the same card.
+#
+#   name, url    title, and where the title links to
+#   meta         small line under the title: course or event, term
+#   short        one or two lines of description
+#   img          square thumbnail
+#   tags         filter categories, spelled exactly as the buttons in
+#                index.html: AI/ML, Graphics, Software, HCI & Design, Games
+#   selected     position in the default "Selected" view (1 = first);
+#                leave out to show the project under "All" and its tags only
+#   wide         spans the full row in the "Selected" view
+#   badges       highlights next to the title; style is venue (solid red),
+#                soft (light red) or muted (grey)
+#   links        buttons at the bottom of the card
+#
+# Order in this file is the order under "All" and the category filters.
+# Research write-ups (papers, internships) live on research.html.
 
-    <div class="pub__links"><a class="pub-link" href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i>&nbsp;Paper</a><a class="pub-link" href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i>&nbsp;Project</a><a class="pub-link" href="https://github.com/worldbench/orbia" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a><a class="pub-link" href="/research#orbia"><i class="fa-solid fa-arrow-right"></i>&nbsp;Details</a></div>
+- name: "ORBIA: Do Generated Videos Form a Consistent 3D World?"
+  meta: Undergraduate Researcher, NUS Odyssey Research Programme
+  url: https://orbia-bench.github.io/
   img: /images/orbia.svg
-  tags: [AI/ML, Computer Graphics]
+  tags: [AI/ML, Graphics]
+  selected: 1
+  wide: true
+  badges:
+    - { text: ICLR 2027, style: venue }
+    - { text: 6th of 23 authors, style: soft }
+  short: "A benchmark for 3D consistency in video world models across exploration and revisits. I worked on the research ideation, benchmark and metric design, and synthetic data generation in Unreal Engine 5."
+  links:
+    - { label: Paper, icon: fa-regular fa-file-lines, url: "https://arxiv.org/abs/2610.20693" }
+    - { label: Project, icon: fa-solid fa-globe, url: "https://orbia-bench.github.io/" }
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/worldbench/orbia" }
+    - { label: Details, icon: fa-solid fa-arrow-right, url: "/research#orbia" }
+
+- name: "Concierge-Bench: LLM Travel-Agent Evaluation"
+  meta: Algorithm Intern, Trip.com Group (Hotel R&D), Jun to Aug 2026
+  url: /research#concierge-bench
+  img: /images/eval.svg
+  tags: [AI/ML]
+  selected: 2
+  wide: true
+  badges:
+    - { text: Co-first author, style: soft }
+  short: "An end-to-end evaluation system for LLM travel agents whose rankings hold up across re-runs: answer keys rest on facts that can be checked, not on an LLM judge. The work led to Concierge-Bench, a manuscript."
+  links:
+    - { label: Details, icon: fa-solid fa-arrow-right, url: "/research#concierge-bench" }
+
+- name: "Is Folding Worth the Storage?"
+  meta: CP4282 Gaussian Splatting, AY26/27 Sem 1
+  url: https://chenhongshan333.github.io/cp4282-project/
+  img: /images/cp4282.svg
+  tags: [Graphics, AI/ML]
+  selected: 3
+  badges:
+    - { text: Top score in course, style: soft }
+  short: "Do curved and shrinking space-time Gaussians fit video better when stored parameters are held equal? Early gains faded with full training; curved paths helped mainly on frames between the fitted ones."
+  links:
+    - { label: Project, icon: fa-solid fa-globe, url: "https://chenhongshan333.github.io/cp4282-project/" }
+    - { label: Report, icon: fa-regular fa-file-lines, url: "https://github.com/ChenHongshan333/cp4282-project/blob/master/cp4282_final_report.pdf" }
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cp4282-project" }
 
 - name: "Seekly: Intent-Aware Conversational Product Search"
-  featured: true
-  meta: TechJam 2026 Conversational E-Commerce Search Challenge | Aug 2026 - Sep 2026
-  no_gh: true
+  meta: TechJam 2026 Conversational E-Commerce Search Challenge
   url: https://devpost.com/software/npc-union-conversational-search
-  desc: |
-    A stateful shopping agent for multi-turn product search over a 50,000-item Amazon catalog. Its fully offline configuration found all 200 public targets, 190 of them at rank 1, at zero token cost.
-
-    <div class="pub__links"><a class="pub-link" href="https://techjam-conversational-search.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-play"></i>&nbsp;Live Demo</a><a class="pub-link" href="https://github.com/ChenHongshan333/techjam-conversational-search" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a></div>
   img: /images/seekly-logo.png
-  tags: [AI/ML, Software Engineering]
+  tags: [AI/ML, Software]
+  selected: 4
+  short: "A stateful shopping agent for multi-turn product search over a 50,000-item Amazon catalog. Fully offline, it found all 200 public targets, 190 of them at rank 1, at zero token cost."
+  links:
+    - { label: Live Demo, icon: fa-solid fa-play, url: "https://techjam-conversational-search.vercel.app/" }
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/techjam-conversational-search" }
 
-- name: NetEase Cloud Music Intelligent Customer Support Agent (Minimal RAG)
-  featured: true
-  gh_user: ChenHongshan333
-  repo: NetEase-music-agent-backend-demo
-  url: https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/
-  no_gh: true
-  desc: |
-    A RAG customer-support backend in Spring Boot with a no-evidence refusal gate, so the agent declines rather than fabricates. Load testing traced a connection-pool ceiling; fixing it raised throughput from 3.5 to 8.3 req/s.
-
-    <div class="pub__links"><a class="pub-link" href="https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i>&nbsp;Project</a><a class="pub-link" href="https://github.com/ChenHongshan333/NetEase-music-agent-backend-demo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a></div>
-  img: /images/n.png
-  tags: [AI/ML, Software Engineering]
-
-- name: Harmonia - Hierarchical Multimodal Hybrid Review Validation with Retrieval-Augmented Generation
-  featured: true
-  gh_user: ChenHongshan333
-  repo: harmonia
+- name: "Harmonia: Multimodal Review Validation with RAG"
+  meta: Team project, Aug to Sep 2025
   url: https://devpost.com/software/harmonia-fnxts1
-  no_gh: true
-  desc: |
-    A four-stage multimodal pipeline that classifies Google location reviews, routing each one from rules to FastBERT, Qwen3-8B with CLIP, and RAG verification. It reaches about 92% accuracy at about 150 ms per review.
-
-    <div class="pub__links"><a class="pub-link" href="https://devpost.com/software/harmonia-fnxts1" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-trophy"></i>&nbsp;Devpost</a><a class="pub-link" href="https://github.com/ChenHongshan333/harmonia" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>&nbsp;Code</a></div>
   img: /images/tt.jpg
   tags: [AI/ML]
+  selected: 5
+  short: "A four-stage pipeline that classifies Google location reviews, routing each from rules to FastBERT, Qwen3-8B with CLIP, and RAG verification: about 92% accuracy at about 150 ms per review."
+  links:
+    - { label: Devpost, icon: fa-solid fa-trophy, url: "https://devpost.com/software/harmonia-fnxts1" }
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/harmonia" }
+
+- name: "NetEase Cloud Music Support Agent (Minimal RAG)"
+  meta: Personal project, Dec 2025 to Jan 2026
+  url: https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/
+  img: /images/n.png
+  tags: [AI/ML, Software]
+  selected: 6
+  short: "A RAG customer-support backend in Spring Boot that declines rather than fabricates when retrieval finds no evidence. Load testing traced a connection-pool ceiling; fixing it raised throughput from 3.5 to 8.3 req/s."
+  links:
+    - { label: Project, icon: fa-solid fa-globe, url: "https://chenhongshan333.github.io/NetEase-music-agent-backend-demo/" }
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/NetEase-music-agent-backend-demo" }
+
+- name: "CookTogether: Hands-Free Cooking on Smart Glasses"
+  meta: CS3249 Conversational User Interfaces, group project, AY26/27 Sem 1
+  url: https://github.com/ChenHongshan333/CS3249-group-project
+  img: /images/cooktogether.png
+  tags: [HCI & Design, AI/ML]
+  selected: 7
+  short: "A voice-first cooking assistant on Ray-Ban Meta glasses: it reads each recipe step aloud, answers questions, adapts to missing ingredients, and checks progress from the cook's point of view."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/CS3249-group-project" }
+
+- name: "Oh No My Hair"
+  meta: GameJamPlus 26/27, team of two
+  url: https://chenhongshan333.itch.io/ohnomyhair
+  img: /images/ohnomyhair.jpg
+  tags: [Games]
+  selected: 8
+  badges:
+    - { text: Semifinalist, style: soft }
+  short: "A hand-drawn two-player co-op puzzle platformer on one keyboard: two heroes use their hair to help each other escape a barbershop. Made in Godot."
+  links:
+    - { label: Play, icon: fa-solid fa-gamepad, url: "https://chenhongshan333.itch.io/ohnomyhair" }
+
+- name: "Nightfall at NO.9"
+  meta: NM4260 Game Design, AY26/27 Sem 1
+  url: https://chenhongshan333.itch.io/nightfall-at-no9
+  img: /images/nightfall.jpg
+  tags: [Games]
+  short: "A top-down pixel-art horror puzzle game: combine, take apart and transform items to escape a locked house before dark. I led the game design and wrote part of the code, in GameMaker."
+  links:
+    - { label: Play, icon: fa-solid fa-gamepad, url: "https://chenhongshan333.itch.io/nightfall-at-no9" }
+
+- name: "AI for Graphics: Four Assignments"
+  meta: CP4281 AI for Graphics, AY26/27 Sem 1
+  url: https://github.com/ChenHongshan333/cp4281-as1
+  img: /images/cp4281.jpg
+  tags: [Graphics, AI/ML]
+  short: "Photos to 3D Gaussian splats; image and text to 3D with TRELLIS.2; a neural renderer for one scene; and a neural rigid-body simulator. Each comes with its own report."
+  links:
+    - { label: As1, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cp4281-as1" }
+    - { label: As2, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cp4281-as2" }
+    - { label: As3, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cp4281-as3" }
+    - { label: As4, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cp4281-as4" }
+
+- name: "PaperLens: Reading Papers Through Conversation"
+  meta: CS3249 Conversational User Interfaces, individual project, AY26/27 Sem 1
+  url: https://github.com/ChenHongshan333/cs3249-assignment
+  img: /images/paperlens.svg
+  tags: [HCI & Design, AI/ML]
+  short: "Helps students read an academic paper by asking questions; every answer links back to the PDF passage it relies on. The web preview shows the interface only."
+  links:
+    - { label: Preview, icon: fa-solid fa-globe, url: "https://chenhongshan333.github.io/cs3249-assignment/" }
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cs3249-assignment" }
 
 - name: Grid Adventure Agent
-  short: "An A* planning agent for a tile-based puzzle game, working from structured game state or raw pixels."
-  gh_user: ChenHongshan333
-  repo: Grid-Adventure-Agent
+  meta: CS2109S Introduction to AI and Machine Learning
   url: https://github.com/ChenHongshan333/Grid-Adventure-Agent
-  desc: "An AI agent that plays Grid Adventure, a tile-based puzzle game, by planning optimal action sequences using A* search. The agent handles two input modes: structured game state (Task 1) and raw pixel images (Task 2/3)."
   img: /images/CS109S.png
   tags: [AI/ML]
+  short: "An A* planning agent for a tile-based puzzle game, working from structured game state or raw pixels."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/Grid-Adventure-Agent" }
 
-- name: HomeRun - Co-living Mediator Dashboard
-  short: "A co-living mediator dashboard for residents of high-density shared housing (NM3243)."
-  gh_user: ChenHongshan333
-  repo: NM3243-HomeRun-UX-Design-Coursework
+- name: "HomeRun: Co-living Mediator Dashboard"
+  meta: NM3243 User Experience Design
   url: https://github.com/ChenHongshan333/NM3243-HomeRun-UX-Design-Coursework
-  desc: "HomeRun is a conceptual desktop system designed to act as a neutral, centralised 'Co-living Mediator' for residents in high-density shared housing. This project was completed as part of NM3243 (Interaction Design) at the National University of Singapore."
   img: /images/figma.png
-  tags: [UX/UI Design]
+  tags: [HCI & Design]
+  short: "A co-living mediator dashboard for residents of high-density shared housing."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/NM3243-HomeRun-UX-Design-Coursework" }
 
-- name: PropBank - MarketPlace service
-  short: "The MarketPlace service of PropBank, a cosplay-centred super app; individual portfolio for CS3240."
-  gh_user: ChenHongshan333
-  repo: PropBank-individual-portfolio
+- name: "PropBank: MarketPlace Service"
+  meta: CS3240 Interaction Design
   url: https://github.com/ChenHongshan333/PropBank-individual-portfolio
-  desc: "The individual portfolio for the CS3240 Interaction Design module at NUS, documenting my personal contributions and reflections on one of the main services - MarketPlace - of the group project PropBank, a supper app dedicated to cosplay-rooted ecosystem."
   img: /images/PropBank.png
-  tags: [UX/UI Design]
+  tags: [HCI & Design]
+  short: "The MarketPlace service of PropBank, a cosplay-centred super app; my individual design portfolio."
+  links:
+    - { label: Portfolio, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/PropBank-individual-portfolio" }
 
-- name: Fleet Dashboard - Vehicle fleet management
-  short: "A vehicle fleet management web app built with React and Vite."
-  gh_user: ChenHongshan333
-  repo: fleet-dashboard
+- name: "Fleet Dashboard: Vehicle Fleet Management"
+  meta: Personal project
   url: https://github.com/ChenHongshan333/fleet-dashboard
-  desc: "A vehicle fleet management web app built with React and Vite."
   img: /images/car.jpg
-  tags: [UX/UI Design]
+  tags: [HCI & Design, Software]
+  short: "A vehicle fleet management web app built with React and Vite."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/fleet-dashboard" }
 
-- name: Mintty - Task Manager
-  short: "A CLI-first desktop task manager in Java and JavaFX, adapted from Duke."
-  gh_user: ChenHongshan333
-  repo: ip
+- name: "Mintty: Task Manager"
+  meta: CS2103T Software Engineering
   url: https://github.com/ChenHongshan333/ip
-  desc: "Mintty is a desktop app adpated from [Duke](https://github.com/se-edu/duke) for managing tasks, optimized for use via a Command Line Interface (CLI) while still having the benefits of a Graphical User Interface (GUI)."
   img: /images/Duke.png
-  tags: [Software Engineering]
+  tags: [Software]
+  short: "A CLI-first desktop task manager in Java and JavaFX, adapted from Duke."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/ip" }
 
-- name: CatPals - Volunteer Operations App
-  short: "A volunteer operations app for stray-cat records on the NUS campus, adapted from AB3."
-  gh_user: ChenHongshan333
-  repo: tp
+- name: "CatPals: Volunteer Operations App"
+  meta: CS2103T Software Engineering, team project
   url: https://github.com/ChenHongshan333/tp
-  desc: "CatPals is a brownfield group project adapted from the original contact-management application [AddressBook Level 3 (AB3)](https://github.com/se-edu/addressbook-level3), targeted for NUS Cate Cafe CCA volunteers to manage information about stray cats on the NUS campus."
   img: /images/AB3.png
-  tags: [Software Engineering]
+  tags: [Software]
+  short: "A volunteer operations app for stray-cat records on the NUS campus, adapted from AddressBook Level 3."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/tp" }
 
-- name: OpenGL Graphics Coursework (VS2022 + FreeGLUT)
-  short: "Five CS3241 assignments in C++ and FreeGLUT, from 2D transformations to ray tracing."
-  gh_user: ChenHongshan333
-  repo: OpenGL-Graphics-Coursework
+- name: "OpenGL Graphics Coursework"
+  meta: CS3241 Computer Graphics
   url: https://chenhongshan333.github.io/OpenGL-Graphics-Coursework
-  desc: "This OpenGL portfolio is a curated collection of my CS3241 coursework, built in C++ with FreeGLUT on Visual Studio 2022. Across five assignments, I progressed from core 2D transformations to animation systems, lighting and shading, Bezier curve modeling, and finally ray tracing with shadows and texture mapping."
   img: /images/opengl.png
-  tags: [Computer Graphics]
+  tags: [Graphics]
+  short: "Five assignments in C++ and FreeGLUT, from 2D transformations to ray tracing with shadows and textures."
+  links:
+    - { label: Project, icon: fa-solid fa-globe, url: "https://chenhongshan333.github.io/OpenGL-Graphics-Coursework" }
 
-- name: 3D modelling and Animation Coursework
-  short: "Blender animation and C++/OpenGL mesh processing for CS3242."
-  gh_user: ChenHongshan333
-  repo: 3D-Modelling-and-Animation-Coursework
+- name: "3D Modelling and Animation Coursework"
+  meta: CS3242 3D Modelling and Animation
   url: https://github.com/ChenHongshan333/3D-Modelling-and-Animation-Coursework
-  desc: "It showcases two major projects completed for CS3242, demonstrating practical applications of 3D modeling theory, animation principles, and computational geometry. Assignment 1 focuses on storytelling through 3D animation using Blender, while Assignment 2 implements fundamental mesh processing algorithms in C++/OpenGL."
   img: /images/Blender-Symbol.png
-  tags: [Computer Graphics]
+  tags: [Graphics]
+  short: "A short Blender animation with rigging and particle effects, and mesh-processing algorithms in C++ and OpenGL."
+  links:
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/3D-Modelling-and-Animation-Coursework" }

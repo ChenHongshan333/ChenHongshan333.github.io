@@ -138,33 +138,35 @@ $(document).ready(function () {
     updateProgress();
   }
 
-  // Project tag filter
-  $('.project-filter__btn').click(function() {
-    var filter = $(this).data('filter');
-    $('.project-filter__btn').removeClass('active');
-    $(this).addClass('active');
-    // Featured timeline cards and the compact list share the same tags.
-    var $entries = $('.timeline > li, .project-list > li');
-    if (filter === 'all') {
-      $entries.show();
-    } else {
-      $entries.each(function() {
-        var tags = $(this).data('tags') || '';
-        if (tags.indexOf(filter) !== -1) {
-          $(this).show();
-        } else {
-          $(this).hide();
-        }
-      });
-    }
-    // Hide a section's heading when the filter leaves it empty.
-    $('.project-section').each(function () {
-      var shown = $(this).find('.timeline > li, .project-list > li').filter(function () {
-        return this.style.display !== 'none';
-      }).length;
-      $(this).toggle(shown > 0);
+  // Project filter. "selected" shows the projects that carry a
+  // data-selected rank, in rank order, and lets wide cards span the row;
+  // "all" shows everything; any other value is a tag to match.
+  function applyProjectFilter(filter) {
+    var $list = $('.project-list');
+    var selectedView = filter === 'selected';
+    $list.toggleClass('project-list--selected', selectedView);
+    $list.children('li').each(function () {
+      var rank = $(this).attr('data-selected');
+      var tags = String($(this).data('tags') || '');
+      var show = selectedView ? rank !== undefined
+               : filter === 'all' ? true
+               : tags.split(',').indexOf(filter) !== -1;
+      $(this).toggle(show);
+      // Grid `order` puts the Selected view in rank order without moving DOM.
+      this.style.order = selectedView && rank !== undefined ? rank : '';
     });
-  });
+    $('.project-filter__btn').each(function () {
+      var on = $(this).data('filter') === filter;
+      $(this).toggleClass('active', on).attr('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  if ($('.project-list').length) {
+    $('.project-filter__btn').click(function () {
+      applyProjectFilter($(this).data('filter'));
+    });
+    applyProjectFilter($('.project-filter__btn.active').data('filter') || 'all');
+  }
 
   // Email dropdown: open on click, stay open while the pointer is on it, and
   // copy the address to the clipboard when an entry is clicked.
