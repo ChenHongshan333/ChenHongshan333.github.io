@@ -5,24 +5,26 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
 ---
 
 <div class="about-content">
-  <nav class="page-progress" aria-label="Page sections">
+  <nav class="page-progress" aria-label="Research projects">
     <div class="page-progress__track"><div class="page-progress__fill"></div></div>
     <ol class="page-progress__list">
-      <li class="page-progress__item" data-target="publications">
-        <a href="#publications"><span class="page-progress__dot"></span>
-          <span class="page-progress__label">Publications</span></a>
+      <li class="page-progress__item" data-target="orbia">
+        <a href="#orbia"><span class="page-progress__dot"></span>
+          <span class="page-progress__label">ORBIA</span></a>
       </li>
-      <li class="page-progress__item" data-target="research-experience">
-        <a href="#research-experience"><span class="page-progress__dot"></span>
-          <span class="page-progress__label">Research Experience</span></a>
+      <li class="page-progress__item" data-target="concierge-bench">
+        <a href="#concierge-bench"><span class="page-progress__dot"></span>
+          <span class="page-progress__label">Concierge-Bench</span></a>
       </li>
     </ol>
   </nav>
 
-  <h1 id="publications">Publications</h1>
+  <h1 id="research">Research</h1>
+  <!-- One entry per research project: the paper first, then where and as what
+       I worked on it, and what I did. -->
   <div class="about-section">
 
-    <!-- ORBIA (ICLR 2027) -->
+    <!-- ORBIA (ICLR 2027), from the NUS Odyssey Research Programme -->
     <article class="pub" id="orbia">
       <a class="pub__media" href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">
         <img src="{{ site.baseurl }}/images/orbia.svg" alt="ORBIA logo">
@@ -51,11 +53,6 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
           <span><sup>*</sup>Equal contribution</span>
           <span><sup>&dagger;</sup>Corresponding authors</span>
         </p>
-        <p class="pub__summary">A benchmark for 3D consistency in video world models across exploration and
-          revisits: does a generated video preserve the input scene, keep the content it generated, and agree with
-          itself across views?</p>
-        <p class="pub__role"><strong>My role:</strong> research ideation and proposal, benchmark and metric design,
-          data collection and curation, and synthetic data generation in Unreal Engine 5.</p>
         <div class="pub__links">
           <a class="pub-link" href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener noreferrer"><i
               class="fa-regular fa-file-lines"></i>&nbsp;Paper</a>
@@ -88,10 +85,38 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
   year      = {2027}
 }</pre>
         </div>
+        <!-- My part in this paper, folded by default; the grey panel is the
+             toggle and holds the summary, contributions and tools when open. -->
+        <details class="pub__context pub__context--fold">
+          <summary class="pub__role">
+            <span class="pub__role-label">My role</span>
+            <span class="pub__role-line">
+              <span><strong>Undergraduate Researcher</strong>, NUS Odyssey Research Programme</span>
+              <span class="pub__period">May 2026 &ndash; Present</span>
+            </span>
+          </summary>
+          <p class="pub__summary">A benchmark for 3D consistency in video world models across exploration and
+            revisits: does a generated video preserve the input scene, keep the content it generated, and agree
+            with itself across views?</p>
+          <ul class="exp-brief__list">
+            <li>Contributed to the initial research ideation and proposal, helping shape the benchmark's focus on 3D
+              consistency during exploration and revisits.</li>
+            <li>Contributed to benchmark and metric design, and data collection and curation.</li>
+            <li>Co-developed simulation data in Unreal Engine 5, including scripted camera trajectories, revisit
+              paths, and per-object segmentation for controlled evaluation.</li>
+          </ul>
+          <p class="exp-brief__stack">
+            <span class="skill-chip">Unreal Engine 5</span>
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">Video Understanding</span>
+            <span class="skill-chip">Evaluation Protocol Design</span>
+          </p>
+        </details>
       </div>
     </article>
 
-    <!-- Concierge-Bench (manuscript; the paper itself is not published here) -->
+    <!-- Concierge-Bench (manuscript; the paper itself is not published here),
+         from the Trip.com internship -->
     <article class="pub" id="concierge-bench">
       <div class="pub__media">
         <img src="{{ site.baseurl }}/images/eval.svg" alt="">
@@ -103,75 +128,44 @@ description: 'Research by Chen Hongshan (NUS): ORBIA, a benchmark for 3D consist
         <h3 class="pub__title">Concierge-Bench: Subjectivity in the Task, Objectivity in the Judge</h3>
         <p class="pub__authors"><strong>Hongshan Chen</strong>, Liwei Wu
           <span class="author-position">Co-first author</span></p>
-        <p class="pub__summary">LLM agents are increasingly asked to act on subjective requests, such as choosing a
-          hotel for a family trip. Concierge-Bench makes such requests gradable by writing a traveller's preferences
-          as facts that can be checked against official evidence, so grading is rule-based and needs no LLM
-          judge.</p>
+        <!-- My part in this paper, folded by default; the grey panel is the
+             toggle and holds the summary, contributions and tools when open. -->
+        <details class="pub__context pub__context--fold">
+          <summary class="pub__role">
+            <span class="pub__role-label">My role</span>
+            <span class="pub__role-line">
+              <span><strong>Algorithm Intern</strong>, Trip.com Group (Ctrip), Hotel R&amp;D, Shanghai</span>
+              <span class="pub__period">Jun 2026 &ndash; Aug 2026</span>
+            </span>
+          </summary>
+          <p class="pub__summary">LLM agents are increasingly asked to act on subjective requests, such as choosing a
+            hotel for a family trip. Concierge-Bench makes such requests gradable by writing a traveller's
+            preferences as facts that can be checked against official evidence, so grading is rule-based and needs
+            no LLM judge.</p>
+          <ul class="exp-brief__list">
+            <li>Owned an end-to-end evaluation system for LLM travel agents: corpus construction, question
+              generation, answer keys grounded in mechanically decidable attributes, automated answer-quality
+              scoring, and leaderboards, built so that rankings survive re-runs.</li>
+            <li>Derived a query intent taxonomy (room type, restaurants, cancellation policy, &hellip;) from real user
+              discussions via open coding with entropy-based saturation analysis, then applied engagement-weighted
+              sampling to align benchmark coverage with the observed query distribution.</li>
+            <li>Validated reliability through sample-size and ranking-stability analysis (130 questions &times; 5
+              models &times; 3 runs = 1,950 evaluations), establishing how many items are needed before the
+              leaderboard ordering stops moving.</li>
+            <li>Engineered a concurrent Python pipeline (async workers, Playwright, cascaded LLM filtering) that
+              crawls, deduplicates, and validates real user discussions into a structured retrieval corpus.</li>
+          </ul>
+          <p class="exp-brief__stack">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">async Python</span>
+            <span class="skill-chip">Playwright</span>
+            <span class="skill-chip">LLM APIs</span>
+            <span class="skill-chip">Evaluation &amp; Metric Design</span>
+            <span class="skill-chip">Statistical Experiment Design</span>
+          </p>
+        </details>
       </div>
     </article>
-
-  </div>
-
-
-  <h1 id="research-experience">Research Experience</h1>
-  <div class="about-section">
-
-    <div class="exp-brief">
-      <div class="edu-entry__head">
-        <h3 class="edu-entry__school">Undergraduate Researcher</h3>
-        <span class="edu-entry__period">May 2026 &ndash; Present</span>
-      </div>
-      <p class="edu-entry__degree">NUS Odyssey Research Programme, National University of Singapore</p>
-      <p class="exp-brief__desc">Co-authored
-        <a href="https://orbia-bench.github.io/" target="_blank" rel="noopener noreferrer">ORBIA: Do Generated Videos
-          Form a Consistent 3D World?</a>, accepted to ICLR 2027 (main conference): a benchmark evaluating 3D
-        consistency in video world models across exploration and revisits. It tests preservation of the input scene,
-        persistence of generated content, and agreement across views.</p>
-      <ul class="exp-brief__list">
-        <li>Contributed to the initial research ideation and proposal, helping shape the benchmark's focus on 3D
-          consistency during exploration and revisits.</li>
-        <li>Contributed to benchmark and metric design, and data collection and curation.</li>
-        <li>Co-developed simulation data in Unreal Engine 5, including scripted camera trajectories, revisit paths,
-          and per-object segmentation for controlled evaluation.</li>
-      </ul>
-      <p class="exp-brief__stack">
-        <span class="skill-chip">Unreal Engine 5</span>
-        <span class="skill-chip">Python</span>
-        <span class="skill-chip">Video Understanding</span>
-        <span class="skill-chip">Evaluation Protocol Design</span>
-      </p>
-    </div>
-
-    <div class="exp-brief">
-      <div class="edu-entry__head">
-        <h3 class="edu-entry__school">Algorithm Intern</h3>
-        <span class="edu-entry__period">Jun 2026 &ndash; Aug 2026</span>
-      </div>
-      <p class="edu-entry__degree">Trip.com Group (Ctrip), Hotel R&amp;D, Shanghai &mdash; LLM agent evaluation</p>
-      <p class="exp-brief__desc">An end-to-end evaluation system for LLM travel agents, owned independently: corpus
-        construction, question generation, answer keys grounded in mechanically decidable attributes, automated
-        answer-quality scoring, and leaderboards. It was built to produce rankings that survive re-runs, addressing
-        the non-reproducibility of LLM-as-judge grading.</p>
-      <ul class="exp-brief__list">
-        <li>Derived a query intent taxonomy (room type, restaurants, cancellation policy, &hellip;) from real user
-          discussions via open coding with entropy-based saturation analysis, then applied engagement-weighted
-          sampling to align benchmark coverage with the observed query distribution.</li>
-        <li>Validated reliability through sample-size and ranking-stability analysis (130 questions &times; 5 models
-          &times; 3 runs = 1,950 evaluations), establishing how many items are needed before the leaderboard ordering
-          stops moving.</li>
-        <li>Engineered a concurrent Python pipeline (async workers, Playwright, cascaded LLM filtering) that crawls,
-          deduplicates, and validates real user discussions into a structured retrieval corpus.</li>
-        <li>The work led to <a href="#concierge-bench">Concierge-Bench</a>, a co-first-author manuscript.</li>
-      </ul>
-      <p class="exp-brief__stack">
-        <span class="skill-chip">Python</span>
-        <span class="skill-chip">async Python</span>
-        <span class="skill-chip">Playwright</span>
-        <span class="skill-chip">LLM APIs</span>
-        <span class="skill-chip">Evaluation &amp; Metric Design</span>
-        <span class="skill-chip">Statistical Experiment Design</span>
-      </p>
-    </div>
 
   </div>
 </div>

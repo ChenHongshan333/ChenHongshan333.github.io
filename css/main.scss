@@ -685,6 +685,100 @@ pre.highlight code,
   margin: 0 0 8px 0;
 }
 
+/* "My role" panel under each paper: where and as what I worked on it, and
+   what I did. A pale grey block reads as attached to the paper above it,
+   and the whole block is the toggle. */
+.pub__context {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: #f6f6f6;
+  border-radius: 6px;
+}
+
+.pub__role {
+  position: relative;
+  display: block;
+  padding-right: 24px; /* room for the arrow */
+}
+
+.pub__role-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.pub__role-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  font-size: 15px;
+  color: $ink;
+}
+
+.pub__role-line strong { color: $ink-strong; font-weight: 700; }
+
+/* On wider screens the date keeps to the right and the role wraps in its
+   own column, as in the entry heads. */
+@media (min-width: 769px) {
+  .pub__role-line { flex-wrap: nowrap; }
+  .pub__role-line > span:first-child { flex: 1 1 auto; min-width: 0; }
+}
+
+.pub__period {
+  font-size: 14px;
+  color: $ink-muted;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.pub__context .pub__summary { margin-top: 12px; }
+.pub__context .exp-brief__list { font-size: 15px; }
+.pub__context .skill-chip { background: #fff; }
+
+/* Folding: the same arrow as the course groups. */
+.pub__context--fold > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.pub__context--fold > summary::-webkit-details-marker { display: none; }
+
+.pub__context--fold > summary::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #aaa;
+  border-bottom: 2px solid #aaa;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease, border-color 0.2s ease;
+}
+
+.pub__context--fold[open] > summary::after {
+  transform: rotate(-135deg);
+  top: 12px;
+  border-color: $accent;
+}
+
+.pub__context--fold > summary:hover strong,
+.pub__context--fold > summary:hover .pub__role-label { color: $accent-text; }
+.pub__context--fold > summary:hover::after { border-color: $accent; }
+
+.pub__context--fold > summary:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 /* Author position, e.g. "6th of 23 authors": the same pill as the venue
    badge, in its lighter tint. */
 .author-position {

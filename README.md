@@ -19,7 +19,7 @@ benchmarks, metric design, RAG and vector search) and **graphics and vision**
 | --- | --- | --- |
 | Home | `index.html` + `_data/projects.yml` | Projects panel: one card per project; a *Selected* view (default) plus category filters |
 | About | `about.html` | Bio, news, education, skills (one row per area), experience summary, activities |
-| Research | `research.html` | Publications (with venue badges and BibTeX) and research experience |
+| Research | `research.html` | One entry per research project: the paper (venue, authors, links, BibTeX), then the role, dates, contributions and tools behind it |
 | Blog | `blog.html` | **Currently hidden** — see [`0824_hidden_blog.md`](0824_hidden_blog.md) |
 
 The site is indexed by search engines: `sitemap.xml` and `robots.txt` are
@@ -34,7 +34,7 @@ excluded from the build, so nothing there is ever served.
 
 - Project cards with a curated *Selected* view and filters: AI/ML, Graphics, Software Engineering, HCI & Design, Games, and All
 - Research page with publication cards, venue badges, author position, an expandable author list, and copyable BibTeX
-- Collapsible course groups; one shared entry format (title, date, organisation, details) for education, experience, activities and research experience
+- Collapsible course groups; one shared entry format (title, date, organisation, details) for education, experience and activities
 - Section progress rail on the About and Research pages that tracks scroll position
 - Résumé download in Chinese and English
 - Click-to-copy email addresses with a confirmation toast
@@ -92,7 +92,7 @@ pages stay quiet and the highlights stay visible:
 | I want to change… | Edit |
 | --- | --- |
 | A project card on the home page | `_data/projects.yml` |
-| A publication or research experience | `research.html` |
+| A research project (paper and the role behind it) | `research.html` |
 | The filter buttons | `index.html` (must match the `tags:` values) |
 | Anything on the About page | `about.html` |
 | Name, emails, social handles, site URL | `_config.yml` |
