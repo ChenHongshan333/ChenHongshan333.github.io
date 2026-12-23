@@ -1,7 +1,7 @@
 # Projects panel data (index.html). Every project renders as the same card.
 #
 #   name, url    title, and where the title links to
-#   meta         small line under the title: course or event, term
+#   meta         small line under the title: course or event, term (HTML allowed, e.g. a link)
 #   short        one or two lines of description
 #   img          square thumbnail
 #   tags         filter categories, spelled exactly as the buttons in
@@ -100,13 +100,13 @@
     - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/CS3249-group-project" }
 
 - name: "Oh No My Hair"
-  meta: GameJamPlus 26/27, team of two
+  meta: '<a href="https://herohub.gamejamplus.com/#/jam" target="_blank" rel="noopener noreferrer">GameJamPlus 26/27</a>, team of two'
   url: https://chenhongshan333.itch.io/ohnomyhair
   img: /images/ohnomyhair.jpg
   tags: [Games]
   selected: 5
   badges:
-    - { text: Semifinalist, style: soft }
+    - { text: Continental Semifinalist, style: soft }
   short: "A hand-drawn two-player co-op puzzle platformer on one keyboard: two heroes use their hair to help each other escape a barbershop. Made in Godot."
   links:
     - { label: Play, icon: fa-solid fa-gamepad, url: "https://chenhongshan333.itch.io/ohnomyhair" }

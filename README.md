@@ -51,7 +51,7 @@ excluded from the build, so nothing there is ever served.
 | Harmonia | AI/ML | |
 | NetEase Cloud Music Support Agent | AI/ML, Software Engineering | |
 | CookTogether | HCI & Design, AI/ML | CS3249 group project; Selected 4 |
-| Oh No My Hair | Games | GameJamPlus 26/27 semifinalist; Selected 5 |
+| Oh No My Hair | Games | GameJamPlus 26/27 continental semifinalist; Selected 5 |
 | Nightfall at NO.9 | Games | NM4260 |
 | AI for Graphics: four assignments | Graphics, AI/ML | CP4281 |
 | PaperLens | HCI & Design, AI/ML | CS3249 individual project |

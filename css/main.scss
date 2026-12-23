@@ -211,6 +211,22 @@ pre.highlight code,
   margin-bottom: 0.8em;
 }
 
+/* A link in the lede stays ink-coloured, marked by a thin red underline, so a long
+   name does not turn the opening sentence red; it turns red on hover or focus. */
+.about-lede .lede-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba($accent, 0.6);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.about-lede .lede-link:hover,
+.about-lede .lede-link:focus-visible {
+  color: $accent-text;
+  text-decoration-color: currentColor;
+}
+
 .about-section p {
   margin-bottom: 1em;
 }
@@ -959,6 +975,9 @@ pre.highlight code,
 
 .exp-brief:last-child { margin-bottom: 0; }
 
+/* A shorter entry (an exchange) under the main degree in Education. */
+.edu-entry + .exp-brief { margin-top: 30px; }
+
 .about-section .exp-brief__desc {
   margin: 10px 0 0 0;
 }
@@ -1069,6 +1088,20 @@ pre.highlight code,
   font-style: italic;
   line-height: 1.45;
   color: $ink-muted;
+}
+
+/* A link in the meta line (e.g. the jam it was made for) stays grey and
+   underlined; it turns red on hover. */
+.project-card__meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: $line-strong;
+  text-underline-offset: 3px;
+}
+.project-card__meta a:hover,
+.project-card__meta a:focus-visible {
+  color: $accent-text;
+  text-decoration-color: currentColor;
 }
 
 .project-card__badges {
