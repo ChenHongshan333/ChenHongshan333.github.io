@@ -8,21 +8,27 @@
 /* ========================================
    Design system
    One accent colour, used only for emphasis; a four-step grey scale for
-   text; no text under 12px. Every text colour here is at least 4.5:1
-   on white.
+   text; no text under 12px. The pages sit on a warm paper tone that
+   answers the hand-drawn cover; every text colour here is at least 4.5:1
+   on both $paper and $panel.
    ======================================== */
+$paper: #faf8f4;        /* page background */
+$panel: #f3efe8;        /* recessed panels: My role, BibTeX, muted badges */
 $ink-strong: #222;      /* titles */
 $ink: #444;             /* body text */
-$ink-muted: #6b6b6b;    /* secondary text: dates, meta, notes (5.3:1) */
-$ink-subtle: #767676;   /* the smallest labels (4.5:1) */
-$line: #ececec;         /* hairlines between rows */
-$line-strong: #d6d6d6;  /* outlines of quiet buttons and tags */
+$ink-muted: #6b6b6b;    /* secondary text: dates, meta, notes (5.0:1 on paper) */
+$ink-subtle: #6b6b6b;   /* the smallest labels (5.0:1 on paper, 4.6:1 on panel) */
+$line: #e8e3da;         /* hairlines between rows */
+$line-strong: #d6cfc4;  /* outlines of quiet buttons and tags */
 $accent: #e25440;       /* decoration only: dots, rails, borders */
 $accent-text: #c0392b;  /* red text and filled badges (5.4:1 with white) */
 $accent-text-hover: #9e2c1f;
 
 /* Raleway draws old-style figures by default, so "2026" read as "2o26". */
-body { font-variant-numeric: lining-nums; }
+body {
+  font-variant-numeric: lining-nums;
+  background: $paper;
+}
 
 a { color: $accent-text; }
 a:hover { color: $accent-text-hover; }
@@ -246,7 +252,7 @@ pre.highlight code,
   top: 12px;
   bottom: 12px;
   width: 2px;
-  background: #e6e6e6;
+  background: $line-strong;
   border-radius: 2px;
   z-index: 0;
 }
@@ -298,7 +304,7 @@ pre.highlight code,
   height: 7px;
   border-radius: 50%;
   background: #fff;
-  border: 2px solid #d8d8d8;
+  border: 2px solid $line-strong;
   box-sizing: border-box;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
@@ -332,7 +338,7 @@ pre.highlight code,
     top: 50%;
     transform: translateY(-50%);
     background: #fff;
-    border: 1px solid #ececec;
+    border: 1px solid $line;
     border-radius: 3px;
     padding: 3px 9px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -361,7 +367,7 @@ pre.highlight code,
   justify-content: space-between;
   gap: 4px 16px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid $line;
 }
 
 /* On wider screens a long title wraps in its own column and the date stays
@@ -450,7 +456,7 @@ pre.highlight code,
 }
 
 .course-group {
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid $line;
 }
 
 .course-group__summary {
@@ -501,7 +507,7 @@ pre.highlight code,
 .course-group__count {
   font-size: 12px;
   color: $ink-subtle;
-  border: 1px solid #e4e4e4;
+  border: 1px solid $line-strong;
   border-radius: 20px;
   padding: 1px 8px;
   line-height: 1.6;
@@ -556,7 +562,7 @@ pre.highlight code,
   gap: 6px 20px;
   align-items: baseline;
   padding: 12px 4px;
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid $line;
 }
 
 .skill-row:first-child { padding-top: 0; }
@@ -578,9 +584,9 @@ pre.highlight code,
   display: inline-block;
   max-width: 100%;
   padding: 3px 10px;
-  border: 1px solid #d8d8d8;
+  border: 1px solid $line-strong;
   border-radius: 20px;
-  background: #f7f7f7;
+  background: $panel;
   color: #555;
   font-size: 0.78em;
   line-height: 1.5;
@@ -607,9 +613,9 @@ pre.highlight code,
 }
 
 .venue-badge--muted {
-  border-color: #d8d8d8;
-  background: #f7f7f7;
-  color: #888;
+  border-color: $line-strong;
+  background: $panel;
+  color: $ink-muted;
 }
 
 /* ---- Publications (Research page) ---- */
@@ -618,7 +624,7 @@ pre.highlight code,
   gap: 24px;
   align-items: flex-start;
   padding: 22px 0;
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid $line;
 }
 
 .pub:first-child { padding-top: 0; }
@@ -633,7 +639,8 @@ pre.highlight code,
   width: 108px;
   height: 108px;
   border-radius: 20%;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid $line;
+  box-sizing: border-box;
 }
 
 .pub__body {
@@ -707,7 +714,7 @@ pre.highlight code,
 .pub__context {
   margin-top: 14px;
   padding: 12px 16px;
-  background: #f6f6f6;
+  background: $panel;
   border-radius: 6px;
 }
 
@@ -834,6 +841,30 @@ pre.highlight code,
 
 .pub__authors-legend span + span { margin-left: 16px; }
 
+/* A paper's overview figure, between the authors and the links. */
+.pub__figure {
+  margin: 14px 0 0 0;
+}
+
+.pub__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid $line;
+  border-radius: 4px;
+}
+
+.pub__figure a { display: block; cursor: zoom-in; }
+.pub__figure a:hover img { border-color: $line-strong; }
+
+.pub__figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+  color: $ink-muted;
+}
+
 .pub__links {
   display: flex;
   flex-wrap: wrap;
@@ -881,8 +912,8 @@ pre.highlight code,
 .pub-bibtex__code {
   margin: 0;
   padding: 14px 16px;
-  background: #fafafa;
-  border: 1px solid #ececec;
+  background: $panel;
+  border: 1px solid $line;
   border-radius: 4px;
   font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
   font-size: 0.72em;
@@ -915,6 +946,9 @@ pre.highlight code,
   .pub { gap: 16px; }
   .pub__media { flex-basis: 64px; }
   .pub__media img { width: 64px; height: 64px; }
+  /* The figure reaches under the icon column (64px + 16px gap) so it uses
+     the full width of a phone screen. */
+  .pub__figure { margin-left: -80px; }
 }
 
 /* ---- News (About page) ---- */
@@ -1024,8 +1058,8 @@ pre.highlight code,
 /* The Selected view lists its few projects one per row. */
 .project-list--selected .project-list__item { grid-column: 1 / -1; }
 
-/* The skill/publication card look: white, hairline border, soft shadow
-   that lifts on hover. */
+/* White cards on the paper background: a hairline border, no shadow; the
+   border darkens on hover. */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -1033,16 +1067,12 @@ pre.highlight code,
   height: 100%;
   padding: 16px 18px 14px 18px;
   background: #fff;
-  border: 1px solid #ececec;
+  border: 1px solid $line;
   border-radius: 4px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
-.project-card:hover {
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-}
+.project-card:hover { border-color: $line-strong; }
 
 .project-card__head {
   display: flex;
@@ -1058,7 +1088,8 @@ pre.highlight code,
   object-fit: contain; /* logos such as Seekly's are wider than tall */
   border-radius: 20%;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border: 1px solid $line;
+  box-sizing: border-box;
 }
 
 .project-list--selected .project-list__item .project-card__img {
@@ -1068,6 +1099,7 @@ pre.highlight code,
 }
 
 .project-card__heading { min-width: 0; }
+
 
 .project-card__name {
   margin: 0;

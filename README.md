@@ -73,9 +73,13 @@ pages stay quiet and the highlights stay visible:
   achievement badges, the active filter, and links in running text. Ordinary
   buttons (Paper, Code, Play …) are grey outlines that turn red on hover.
   `$accent` (`#e25440`) is for decoration only: dots, the progress rail.
+- **Warm paper, not white.** Pages sit on `$paper` (`#faf8f4`), which
+  answers the hand-drawn cover; recessed panels (My role, BibTeX, muted
+  badges) use `$panel`, hairlines `$line`. Cards are white with a hairline
+  border and no shadow.
 - **Four greys for text:** `$ink-strong` titles, `$ink` body, `$ink-muted`
   dates and meta, `$ink-subtle` the smallest labels. All are at least 4.5:1
-  on white.
+  on both `$paper` and `$panel`.
 - **Three near-black heading levels** on the About and Research pages:
   section titles (Roboto Slab 300, 32px), entry titles such as a school, a
   role or a paper (Roboto Slab, 20px), and group titles such as a course
