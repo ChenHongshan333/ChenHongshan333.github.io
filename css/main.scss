@@ -22,10 +22,8 @@ $line: #e8e3da;         /* hairlines between rows */
 $line-strong: #d6cfc4;  /* outlines of quiet buttons and tags */
 
 /* A second, quiet tone taken from the olive of the cover illustration. It
-   never marks emphasis (that stays red): only the chapter numbers on the
-   About page and the bullets of detail lists. */
+   never marks emphasis (that stays red): only the bullets of detail lists. */
 $sage: #7b9558;         /* decoration only: list bullets (3.2:1 on paper) */
-$sage-text: #5c7045;    /* chapter numbers (5.1:1 on paper) */
 
 /* Reading text (paragraphs, descriptions, captions) is set in Source Serif 4;
    the interface around it (buttons, tags, dates, labels) stays in Raleway,
@@ -181,6 +179,147 @@ pre.highlight code,
   .copy-toast { transition: opacity 0.2s ease; }
 }
 
+/* ---- Entrance ----
+   The content column fades in and rises 10px once: on load for the inner
+   pages, and when the Projects panel opens on the home page. Only the
+   column's children move: a transform on the column itself would carry the
+   fixed progress rail with it, so the rail only fades. Plain CSS, so the
+   content never waits on a script. */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+$enter: 350ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+
+body:not(.is-home) .content-wrapper__inner > :not(.about-content),
+body:not(.is-home) .about-content > :not(.page-progress),
+.is-home .content-wrapper.showing .content-wrapper__inner > * {
+  animation: page-enter $enter;
+}
+
+body:not(.is-home) .page-progress { animation: fade-in $enter; }
+
+/* The mobile menu fades in rather than dropping in. */
+.navigation-wrapper.visible { animation: fade-in 200ms ease-out both; }
+
+/* A page the browser opened with a cross-page transition is already
+   animated by it (see "Page transitions"). */
+.vt-arrived body:not(.is-home) .content-wrapper__inner > :not(.about-content),
+.vt-arrived body:not(.is-home) .about-content > :not(.page-progress),
+.vt-arrived body:not(.is-home) .page-progress,
+.vt-arrived.arrived-projects .is-home .content-wrapper.showing .content-wrapper__inner > * {
+  animation: none;
+}
+
+/* ---- Page transitions ----
+   Moving between pages, the browser animates from the old page to the new
+   one (Chrome and Edge 126+, Safari 18.2+; elsewhere it is a plain page
+   load). The cover narrows into the sidebar on the way in from the home
+   page and widens back on the way home; between inner pages it stays put.
+   The content column slides: the old one leaves to the left, the new one
+   comes in from the right. */
+@view-transition { navigation: auto; }
+
+.panel-cover { view-transition-name: cover; }
+.content-wrapper { view-transition-name: content; }
+.page-progress { view-transition-name: rail; }
+
+/* On the home page the content sits hidden behind the full cover until the
+   Projects panel opens; it must not be lifted above the cover then. */
+html:not(.arrived-projects) .is-home .content-wrapper:not(.showing) { view-transition-name: none; }
+
+@keyframes vt-content-out {
+  to { opacity: 0; transform: translateX(-16px); }
+}
+
+@keyframes vt-content-in {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+::view-transition-group(root) { animation-duration: 250ms; }
+
+::view-transition-group(cover) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The cover's picture is pinned to the window on wide screens, so the
+   sidebar shows the left edge of the very same picture as the full cover.
+   Between the two, the cover then closes like a curtain: both snapshots stay
+   at their own size, anchored top left, and the narrowing box only crops
+   them. Nothing scales. The portrait, name and buttons travel separately
+   (cover-content), from the middle of the screen to the middle of the
+   sidebar. */
+@media (min-width: 961px) {
+  .panel-cover { background-attachment: fixed; }
+}
+
+.panel-main__content { view-transition-name: cover-content; }
+
+::view-transition-old(cover),
+::view-transition-new(cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: 0 0;
+  animation-duration: 450ms;
+}
+
+::view-transition-group(cover-content) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(cover-content),
+::view-transition-new(cover-content) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: 50% 50%;
+  animation-duration: 450ms;
+}
+
+@media (max-width: 960px) {
+  /* On phones the collapsed cover is a bar across the top, its picture
+     centred: keep the snapshots centred too. */
+  ::view-transition-old(cover),
+  ::view-transition-new(cover) { object-position: 50% 0; }
+}
+
+::view-transition-group(content) { animation: none; }
+::view-transition-old(content) { animation: vt-content-out 180ms ease-in both; }
+::view-transition-new(content) { animation: vt-content-in 320ms cubic-bezier(0.22, 0.61, 0.36, 1) 80ms both; }
+
+::view-transition-group(rail) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-home) .content-wrapper__inner > :not(.about-content),
+  body:not(.is-home) .about-content > :not(.page-progress),
+  .is-home .content-wrapper.showing .content-wrapper__inner > *,
+  body:not(.is-home) .page-progress,
+  .navigation-wrapper.visible { animation: none; }
+
+  /* Page transitions become a short cross-fade with no movement. */
+  ::view-transition-group(*) { animation: none; }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 150ms;
+    animation-delay: 0s;
+  }
+  ::view-transition-old(content) { animation-name: fade-out; }
+  ::view-transition-new(content) { animation-name: fade-in; }
+}
+
 /* About Page Styles */
 .about-content {
   padding: 20px 0;
@@ -279,24 +418,6 @@ pre.highlight code,
 .exp-brief__list strong,
 .pub__summary strong { font-weight: 600; }
 
-/* ---- Chapter numbers (About page) ----
-   A small italic number over each section title, like the chapter number
-   of a book. Generated by CSS, so screen readers skip it. */
-.about-content--chapters { counter-reset: chapter; }
-
-.about-content--chapters > h1::before {
-  counter-increment: chapter;
-  content: counter(chapter, decimal-leading-zero);
-  content: counter(chapter, decimal-leading-zero) / "";
-  display: block;
-  margin-bottom: 2px;
-  font-family: $font-text;
-  font-size: 15px;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: $sage-text;
-}
 
 /* ---- Page progress rail (About page) ---- */
 .page-progress {

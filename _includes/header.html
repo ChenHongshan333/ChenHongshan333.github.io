@@ -3,7 +3,16 @@
   <i class="far fa-times-circle btn-mobile-close__icon hidden"></i>
 </span>
 
-<header class="panel-cover" style="background-image: url('{{ site.baseurl }}{{ site.bkimage }}')">
+<header class="panel-cover{% unless page.url == "/" %} panel-cover--collapsed{% endunless %}" style="background-image: url('{{ site.baseurl }}{{ site.bkimage }}')">
+  <script>
+    // Opened at /#projects (e.g. from the Projects button on another page):
+    // start with the cover already narrowed, so the page's first frame, which
+    // a cross-page transition animates to, is the final layout.
+    if (location.hash === '#projects') {
+      document.currentScript.parentNode.classList.add('panel-cover--collapsed');
+      document.documentElement.classList.add('arrived-projects');
+    }
+  </script>
   <div class="panel-main">
 
     <div class="panel-main__inner panel-inverted">

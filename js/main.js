@@ -10,9 +10,17 @@ function toggleMobileMenu() {
 }
 
 $(document).ready(function () {
+  // With "reduce motion" on, jQuery animations (the cover narrowing, smooth
+  // scrolling to a section) jump straight to their end.
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $.fx.off = true;
+  }
+
   $('a.panel-button').click(function (e) {
+    // A real click (not the automatic open for /#projects) ends the
+    // "arrived at Projects" state that the cross-page transition used.
+    if (e.originalEvent) document.documentElement.classList.remove('arrived-projects');
     if ($('.content-wrapper').hasClass('showing')){
-      $('.content-wrapper').removeClass('animated slideInRight')
       $('.panel-cover').removeClass('panel-cover--collapsed')
       $('.panel-cover').css('max-width', '100%')
       $('.panel-cover').animate({'width': '100%'}, 400, swing = 'swing', function () {})
@@ -24,9 +32,9 @@ $(document).ready(function () {
     }
     $('.panel-cover').addClass('panel-cover--collapsed');
     currentWidth = $('.panel-cover').width()
+    // The content's entrance is a CSS animation on .showing (css/main.scss).
     if (currentWidth < 960) {
       $('.panel-cover').addClass('panel-cover--collapsed')
-      $('.content-wrapper').addClass('animated slideInRight')
     } else {
       $('.panel-cover').css('max-width', currentWidth)
       $('.panel-cover').animate({'max-width': '530px', 'width': '40%'}, 400, swing = 'swing', function () {})
@@ -43,9 +51,6 @@ $(document).ready(function () {
   }
 
   $('.btn-mobile-menu').click(function () {
-    if (!$('.navigation-wrapper').hasClass('animated bounceInDown')){
-        $('.navigation-wrapper').addClass('animated bounceInDown');
-    }
     toggleMobileMenu();
   })
 

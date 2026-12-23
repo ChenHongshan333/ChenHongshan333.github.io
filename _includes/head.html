@@ -1,5 +1,12 @@
 <head>
   <meta charset="utf-8">
+  <script>
+    // Marks a page that the browser opened with a cross-page transition, so
+    // the CSS entrance (css/main.scss, "Entrance") does not move it twice.
+    window.addEventListener('pagereveal', function (e) {
+      if (e.viewTransition) document.documentElement.classList.add('vt-arrived');
+    });
+  </script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   {% if page.robots %}
