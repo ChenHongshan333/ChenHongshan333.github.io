@@ -134,13 +134,13 @@
 
 - name: "PaperLens: Reading Papers Through Conversation"
   meta: CS3249 Conversational User Interfaces, individual project, AY26/27 Sem 1
-  url: https://github.com/ChenHongshan333/cs3249-assignment
+  url: https://github.com/ChenHongshan333/cs3249-individual-project
   img: /images/paperlens.svg
   tags: [HCI & Design, AI/ML]
-  short: "Helps students read an academic paper by asking questions; every answer links back to the PDF passage it relies on. The web preview shows the interface only."
+  short: "Helps students read an academic paper by asking questions; every answer links back to the PDF passage it relies on. The repository also holds my two CUI design critiques."
   links:
-    - { label: Preview, icon: fa-solid fa-globe, url: "https://chenhongshan333.github.io/cs3249-assignment/" }
-    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cs3249-assignment" }
+    - { label: Preview, icon: fa-solid fa-globe, url: "https://chenhongshan333.github.io/cs3249-individual-project/" }
+    - { label: Code, icon: fa-brands fa-github, url: "https://github.com/ChenHongshan333/cs3249-individual-project" }
 
 - name: Grid Adventure Agent
   meta: CS2109S Introduction to AI and Machine Learning
